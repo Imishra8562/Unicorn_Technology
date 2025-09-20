@@ -1,0 +1,259 @@
+﻿@{
+    BusinessLayer.Interface.IAdminManager manager = new BusinessLayer.AdminManager();
+    IList<Domain.Product> List_Product = manager.GetProduct(0);
+    var Message = TempData["DisplayMessage"] ?? string.Empty;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv=content-language content=en>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta name=rating content=general>
+    <meta name=referrer content=origin>
+    <meta property=og:country_name content=India>
+    <meta property=og:type content=website>
+    <meta property=og:phone_number content=+918370897880>
+    <meta property=og:email mailto:content=info@unicorntechnology.co.in>
+    <meta name=twitter:creator content="UNICORN TECHNOLOGY">
+    <meta name=twitter:creator:id content="UNICORN TECHNOLOGY">
+    <meta name="robots" content="follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large" />
+    <!--search console-->
+    <meta name="google-site-verification" content="U-8MNMXZklX58_Io1LLyl0n1fAoox6QF9dNAm1lfER4" />
+    <!-- Google tag (gtag.js) google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-V1JS83066Z"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-V1JS83066Z');
+    </script>
+    <link rel="icon" href="~/Content/assets/images/favicon.png" type="image/gif" sizes="40x40">
+    <link rel="stylesheet" href="~/Content/assets/css/animate.css">
+    <link rel="stylesheet" href="~/Content/assets/css/all.css">
+    <link rel="stylesheet" href="~/Content/assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/Content/assets/css/boxicons.min.css">
+    <link rel="stylesheet" href="~/Content/assets/css/bootstrap-icons.css">
+    <link rel="stylesheet" href="~/Content/assets/css/jquery-ui.css">
+    <link rel="stylesheet" href="~/Content/assets/css/swiper-bundle.css">
+    <link rel="stylesheet" href="~/Content/assets/css/odometer.css">
+    <link rel="stylesheet" href="~/Content/assets/fonts/stylesheet.css">
+    <link rel="stylesheet" href="~/Content/assets/css/jquery.fancybox.min.css">
+    <link rel="stylesheet" href="~/Content/assets/css/style.css">
+    <link rel="stylesheet" href="~/Content/assets/css/formpopup.css" />
+    <link rel="stylesheet" href="~/Content/assets/iziToast/css/iziToast.min.css" />
+    <script src="~/Content/assets/iziToast/js/iziToast.js"></script>
+    <link href="~/Content/assets/css/Home.css" rel="stylesheet" />
+    <script src="https://www.google.com/recaptcha/api.js?render=6LfasmwrAAAAAKrLVuC1oneYdNELyytc2sbCVbLD"></script>
+
+
+</head>
+
+<body class="tt-magic-cursor">
+    <div class="preloader">
+        <div class="counter">0</div>
+    </div>
+    <div>
+        @Html.Action("Header", "Home")
+        @RenderBody()
+        @Html.Action("Footer", "Home")
+    </div>
+    <!--Google translater -->
+    <div class="navbar-fixed-bottom">
+        <div id="google_translate_element"></div>
+    </div>
+
+    <nav class="social banner-one-social" style="margin-top: 200px; width: 50px; height: 250px; ">
+        <ul>
+            <li style="width:305px"><a href="tel:+918370897880">Contact<i class="bx bx-phone"></i></a></li>
+            <li style="width:305px"><a href="https://www.youtube.com/channel/UCK4424WV1-JXwRmYikMe5Kw" target="_blank">Youtube <i class="bx bxl-youtube"></i></a></li>
+            <li style="width:305px"><a href="https://www.linkedin.com/in/unicorn-technology-485513272/" target="_blank">Linkedin <i class="bx bxl-linkedin"></i></a></li>
+            <li style="width:305px"><a href="https://twitter.com/UnicornTechCO" target="_blank">Twitter <i class="bx bxl-twitter"></i></a></li>
+            <li style="width:305px"><a href="https://www.facebook.com/profile.php?id=100091545147627" target="_blank">Facebook <i class="bx bxl-facebook"></i></a></li>
+        </ul>
+    </nav>
+
+    <!--Popup Map Model-->
+    <div class="modal fade" id="exampleModalToggle0" aria-hidden="true" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body google-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.0561788058044!2d88.42863887517457!3d22.577002079488516!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0275a5576e24f9%3A0xc9d2779ec4438cb2!2sMillennium%20City%20IT%20Park%20(Rungta%20Group)!5e0!3m2!1sen!2sin!4v1681378729383!5m2!1sen!2sin" width="920" height="460" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="exampleModalToggle01" aria-hidden="true" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body google-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29484.721239138413!2d88.36843283036055!3d22.519555253431463!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a027134b0d09d9b%3A0x111ebb7da48491f7!2sKasba%2C%20Kolkata%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1681378895143!5m2!1sen!2sin" width="920" height="460" " style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="exampleModalToggle02" aria-hidden="true" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-body google-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3740.9653205110153!2d85.8098046751101!3d20.343051281140227!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a19091b1b46a2e7%3A0xcb1be70f09ad494f!2sInfocity%20Ave%2C%20Bhubaneswar%2C%20Odisha%20751024!5e0!3m2!1sen!2sin!4v1681373408652!5m2!1sen!2sin" width="920" height="460" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!--Popup Form Model-->
+    <div class="modal fade" id="exampleModalToggle1" aria-hidden="true" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="background: #ccc">
+                <div class="modal-body">
+                    @using (Html.BeginForm("SaveCustomerDemo", "Customer", FormMethod.Post, new { @Class = "Form", @onsubmit = "return ValidCaptcha1()" }))
+                    {
+                        <div class="row">
+                            <h2>Request For Software Demo!</h2>
+                            <h6>We will get back to you within an hour...</h6>
+                            <div class="col-lg-6">
+                                <div class="row">
+                                    <div class="col-12 pb-2">
+                                        @Html.TextBox("CustomerDemo_Obj.Customer_Name", "", new { @id = "names", @class = "form", @type = "text", @placeholder = "Full Name", @required = "required" })
+                                    </div>
+                                    <div class="col-12 pb-2">
+                                        @Html.TextBox("CustomerDemo_Obj.Customer_Email", "", new { @id = "emails", @class = "form", @type = "email", @placeholder = "Email Id", @required = "required" })
+                                    </div>
+                                    <div class="col-12 pb-2">
+                                        @Html.TextBox("CustomerDemo_Obj.Customer_Mobile_No", "", new { @id = "phones", @class = "form", @type = "text", @placeholder = "Mobile No", @maxlength = "15", @onkeypress = "return isNumber(event,this)", @required = "required" })
+                                    </div>
+                                    <div class="col-5 pb-2">
+                                        @Html.DropDownList("CustomerDemo_Obj.Fk_Product_Id", new SelectList(List_Product, "Product_Id", "Product_Name"), "-- Product Name --", new { @id = "softwares", @class = "form form-select form-select-lg", @required = "required" })
+                                    </div>
+                                    <div class="col-7 pb-2">
+                                        @Html.TextBox("CustomerDemo_Obj.Demo_Date", "", new { @id = "date", @class = "form", @type = "date", @placeholder = "Demo Date:", @required = "required" })
+                                    </div>
+                                    <div class="col-12 pb-2">
+                                        @Html.TextArea("CustomerDemo_Obj.Message", "", new { @id = "messages", @class = "form", @type = "text", @placeholder = "Message", @required = "required" })
+                                    </div>
+                                    <input type="hidden" id="captchaToken" name="captchaToken" />
+                                    <div class="col-6  pb-2">
+                                        <button type="submit" id="submit" data-sitekey="6LdVhSUqAAAAAJr-DUxHzxHrE06M6ZMUNSS_OAbp" data-callback='onSubmit'
+                                                data-action='submit' class="eg-btn btn--primary-three btn--lg g-recaptcha" style="width: 100%; border-radius: 1rem;">
+                                            Request Demo
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6  d-none d-lg-block">
+                                <img class="pt-3" src="~/Content/assets/images/Software_Image/Software_Demo.webp" alt="Unicorn Technology Software Demo" />
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/Content/assets/js/email-decode.min.js"></script>
+    <script src="~/Content/assets/js/jquery-3.6.0.min.js"></script>
+    <script src="~/Content/assets/js/jquery-ui.js"></script>
+    <script src="~/Content/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="~/Content/assets/js/swiper-bundle.min.js"></script>
+    <script src="~/Content/assets/js/odometer.min.js"></script>
+    <script src="~/Content/assets/js/viewport.jquery.js"></script>
+    <script src="~/Content/assets/js/isotope.pkgd.min.js"></script>
+    <script src="~/Content/assets/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/Content/assets/js/SmoothScroll.js"></script>
+    <script src="~/Content/assets/js/masonry.pkgd.min.js"></script>
+    <script src="~/Content/assets/js/imagesloaded.pkgd.min.js"></script>
+    <script src="~/Content/assets/js/gsap.min.js"></script>
+    <script src="~/Content/assets/js/cursor.js"></script>
+    <script src="~/Content/assets/js/jquery.marquee.min.js"></script>
+    <script src="~/Content/assets/js/TweenMax.min.js"></script>
+    <script src="~/Content/assets/js/jquery.fancybox.min.js"></script>
+    <script src="~/Content/assets/js/chart.js"></script>
+    <script src="~/Content/assets/js/main.js"></script>
+    <script src="~/Content/assets/js/custom-pie-chart.js"></script>
+    <script src="~/Content/assets/js/custom-chart.js"></script>
+    <script src="~/Content/assets/js/jQuery-plugin-progressbar.js"></script>
+    <script src="~/Content/assets/js/sidebar.js"></script>
+    <script src="~/Content/assets/js/visualize.js"></script>
+    <script src="~/Content/assets/js/Google_Translate.js"></script>
+
+    <script>
+        function isNumber(evt, element) {
+            evt = (evt) ? evt : window.event;
+            var charCode = (evt.which) ? evt.which : evt.keyCode;
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+                return false;
+            }
+            return true;
+        };
+        function isFloat(evt, element) {
+            var charCode = (evt.which) ? evt.which : event.keyCode;
+            var number = element.value.split('.');
+            if (charCode != 46 && charCode > 31 && (charCode < 48 || charCode > 57)) {
+                return false;
+            }
+            if (number.length > 1 && charCode == 46) {
+                return false;
+            }
+            var caratPos = getSelectionStart(element);
+            var dotPos = element.value.indexOf(".");
+            if (caratPos > dotPos && dotPos > -1 && (number[1].length > 1)) {
+                return false;
+            }
+            return true;
+        }
+        function getSelectionStart(o) {
+            if (o.createTextRange) {
+                var r = document.selection.createRange().duplicate()
+                r.moveEnd('character', o.value.length)
+                if (r.text == '') return o.value.length
+                return o.value.lastIndexOf(r.text)
+            } else return o.selectionStart
+        }
+    </script>
+    <script>
+     //For Alert
+    var Message = '@Message';
+    if (Message != '') {
+        debugger;
+        if (Message == "Sent") {
+            iziToast.success({
+                title: 'SUCCESS',
+                message: 'Message Sent Successfully !',
+            });
+        }
+
+        else if (Message == "Fail") {
+            iziToast.error({
+                title: 'ERROR',
+                message: 'Sorry, An Error Occurred !',
+            });
+        }
+    }
+    </script>
+    <script>
+        function getRecaptchaToken(actionName, callback) {
+            grecaptcha.ready(function () {
+                grecaptcha.execute('6LfasmwrAAAAAKrLVuC1oneYdNELyytc2sbCVbLD', { action: actionName })
+                    .then(function (token) {
+                        console.log("reCAPTCHA token:", token);
+                        document.getElementById("captchaToken").value = token;
+                        if (callback) callback(token);
+                    });
+            });
+        }
+
+        function ValidCaptcha3(event) {
+            event.preventDefault(); // Stop normal form submission
+            getRecaptchaToken("customer_enquiry", function () {
+                event.target.submit(); // Submit form after token is inserted
+            });
+            return false; // Required to prevent default submission
+        }
+    </script>
+
+</body>
+</html>

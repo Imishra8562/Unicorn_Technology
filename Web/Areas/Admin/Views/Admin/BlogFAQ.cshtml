@@ -1,0 +1,225 @@
+﻿@model Web.Models.AdminModel
+@{
+    ViewBag.Title = "BlogFAQ";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPage.cshtml";
+    int i = 0;
+}
+@if (Model.Blog_FAQ_Obj == null)
+{
+    <div class="page-wrapper">
+        <div class="page-content">
+            <!--breadcrumb-->
+            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+                <div class="breadcrumb-title pe-3">Master</div>
+                <div class="ps-3">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item">
+                                <a href="javascript:;"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">Blog FAQ</li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+            <!--end breadcrumb-->
+            <div class="row">
+                <div class="col-xl-12 mx-auto">
+
+                    <h6 class="mb-0 text-uppercase">Blog FAQ</h6>
+                    <hr />
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="p-4 border rounded">
+                                @using (Html.BeginForm("SaveBlogFAQ", "Admin", FormMethod.Post, new { @Class = "row g-3 needs-validation", @novalidate = "", @enctype = "multipart/form-data" }))
+                                {
+                                    <div class="col-md-12">
+                                        <label for="Blog_Obj_FK_Blog_Id">Blog Heading:</label>
+                                        @Html.DropDownListFor(m => m.Blog_FAQ_Obj.FK_Blog_Id, new SelectList(Model.List_Blog_Business_Obj, "Blog_Id", "Blog_Heading"), "-- Blog --", new { @class = "form-control custom-select-2", @autocomplete = "off", @required = "required" })
+                                    </div>
+
+                                    <div class="col-md-6 position-relative">
+                                        <label for="BlogFAQ_Obj_FAQ_Question" class="form-label">Question *</label>
+                                        @Html.TextBoxFor(m => m.Blog_FAQ_Obj.FAQ_Question, new { @class = "form-control", @type = "text", @placeholder = "Enter Your Question", @required = "required" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                        <div class="invalid-tooltip">Please enter Blog FAQ Question.</div>
+                                    </div>
+
+                                    <div class="col-md-6 position-relative">
+                                        <label for="Portfolio_Obj_FAQ_Answer" class="form-label">Answer *</label>
+                                        @Html.TextBoxFor(m => m.Blog_FAQ_Obj.FAQ_Answer, new { @class = "form-control", @type = "text", @placeholder = "Enter Your Answer" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                        <div class="invalid-tooltip">Please enter Blog FAQ Answer.</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn-light" type="submit">Submit form</button>
+                                    </div>
+
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--end row-->
+        </div>
+    </div>
+    <div class="page-wrapper">
+        <div class="page-content">
+            <h6 class="mb-0 text-uppercase">Blog FAQ Table</h6>
+            <hr />
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Heading</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @{
+                                    int serialNo = 1;
+                                }
+                                @if (Model.List_Blog_Business_Obj != null && Model.List_Blog_Business_Obj.Count > 0)
+                                {
+                                    foreach (var blog in Model.List_Blog_Business_Obj)
+                                    {
+                                        var collapseId = $"collapse_{blog.Blog_Id}"; // unique collapse target
+                                        <tr>
+                                            <td>@(serialNo++)</td>
+                                            <td>@blog.Blog_Heading</td>
+                                            <td>
+                                                <button class="btn btn-primary btn-sm" type="button"
+                                                        data-bs-toggle="collapse"
+                                                        data-bs-target="#@collapseId"
+                                                        aria-expanded="false"
+                                                        aria-controls="@collapseId">
+                                                    See All Questions
+                                                </button>
+                                            </td>
+                                        </tr>
+
+                                        <tr>
+                                            <td colspan="3" class="p-0 border-0">
+                                                <div class="collapse" id="@collapseId">
+                                                    <div class="p-2">
+                                                        @{
+                                                            var relatedFAQs = Model.List_Blog_FAQ_Business_Obj.Where(x => x.FK_Blog_Id == blog.Blog_Id).ToList();
+                                                        }
+                                                        @if (relatedFAQs.Count > 0)
+                                                        {
+                                                            <ul class="list-group">
+                                                                @foreach (var faq in relatedFAQs)
+                                                                {
+                                                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                                                        <span>
+                                                                            <strong>Q:</strong> @faq.FAQ_Question<br />
+                                                                            <strong>A:</strong> @faq.FAQ_Answer
+                                                                        </span>
+                                                                        <span>
+                                                                            <a href="@Url.Action("BlogFAQ", "Admin", new { Blog_FAQ_Id = faq.Blog_FAQ_Id })" class="btn btn-warning btn-sm me-1">
+                                                                                <i class="bx bxs-edit"></i>
+                                                                            </a>
+                                                                            <a href="@Url.Action("DeleteBlogFAQ", "Admin", new { Blog_FAQ_Id = faq.Blog_FAQ_Id })" class="btn btn-danger btn-sm">
+                                                                                <i class="bx bxs-trash"></i>
+                                                                            </a>
+                                                                        </span>
+                                                                    </li>
+                                                                }
+                                                            </ul>
+                                                        }
+                                                        else
+                                                        {
+                                                            <div class="alert alert-info mb-0">
+                                                                No FAQs for this blog.
+                                                            </div>
+                                                        }
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="3">No Blogs Found</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="page-wrapper">
+        <div class="page-content">
+            <!--breadcrumb-->
+            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+                <div class="breadcrumb-title pe-3">Admin Master</div>
+                <div class="ps-3">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item">
+                                <a href="javascript:;"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">Blog FAQ</li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+            <!--end breadcrumb-->
+            <div class="row">
+                <div class="col-xl-12 mx-auto">
+
+                    <h6 class="mb-0 text-uppercase">Update BlogFAQ</h6>
+                    <hr />
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="p-4 border rounded">
+                                @using (Html.BeginForm("UpdateBlogFAQ", "Admin", FormMethod.Post, new { @Class = "row g-3 needs-validation", @novalidate = "", @enctype = "multipart/form-data" }))
+                                {
+                                    <div class="col-md-6 position-relative">
+                                        <label for="BlogFAQ_Obj_FAQ_Question" class="form-label">Question *</label>
+                                        @Html.TextBoxFor(m => m.Blog_FAQ_Obj.FAQ_Question, new { @class = "form-control", @type = "text", @placeholder = "Enter Your Question", @required = "required" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                        <div class="invalid-tooltip">Please enter Blog FAQ Question.</div>
+                                    </div>
+
+                                    <div class="col-md-6 position-relative">
+                                        <label for="Portfolio_Obj_FAQ_Answer" class="form-label">Answer *</label>
+                                        @Html.TextBoxFor(m => m.Blog_FAQ_Obj.FAQ_Answer, new { @class = "form-control", @type = "text", @placeholder = "Enter Your Answer" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                        <div class="invalid-tooltip">Please enter Blog FAQ Answer.</div>
+                                    </div>
+                                    @Html.HiddenFor(x => x.Blog_FAQ_Obj.Blog_FAQ_Id)
+                                    @Html.HiddenFor(x => x.Blog_FAQ_Obj.FK_Blog_Id)
+                                    <div class="col-12">
+                                        <button class="btn btn-light" type="submit">Submit form</button>
+                                    </div>
+
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--end row-->
+        </div>
+    </div>
+}
+
+

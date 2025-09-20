@@ -1,0 +1,123 @@
+﻿@model Web.Models.AdminModel
+@{
+    ViewBag.Title = "CustomerEnquiry";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPage.cshtml";
+    int i = 0;
+}
+
+<div class="page-wrapper">
+    <div class="page-content">
+        <h6 class="mb-0 text-uppercase">Customer Enquiry Table</h6>
+        <hr />
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="example2" class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Code</th>
+                                <th>Name</th>
+                                <th>Phone No</th>
+                                <th>Email</th>
+                                <th>Enquiry For</th>
+                                <th>Message</th>
+                                <th>Enquiry Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.List_CustomerEnquiry_Obj != null && Model.List_CustomerEnquiry_Obj.Count > 0)
+                            {
+                                foreach (var items in Model.List_CustomerEnquiry_Obj)
+                                {
+                                    <tr>
+                                        <td>@(++i)</td>
+                                        <td>@items.Customer_Enquiry_No</td>
+                                        <td>@items.Customer_Name</td>
+                                        <td>@items.Customer_Mobile_No</td>
+                                        <td>@items.Customer_Email</td>
+                                        <td>
+                                            @switch (items.FK_Product_Id)
+                                            {
+                                                case 1:
+                                                    @:Microfinance Software
+                                                    break;
+                                                case 2:
+                                                    @:Nidhi Software
+                                                    break;
+                                                case 3:
+                                                    @:Cooperative Software
+                                                    break;
+                                                case 4:
+                                                    @:NBFC Software
+                                                    break;
+                                                case 5:
+                                                    @:DSA Software
+                                                    break;
+                                                default:
+                                                    @:Unknown Product
+                                                break;
+                                             }
+                                        </td>
+
+                                        <td>@items.Message</td>
+                                        <td>@items.Created_On</td>
+                                        <td>
+                                            @if (items.Is_Final_Submit == false)
+                                            {
+                                                <button type="button" class="btn btn-danger" data-bs-toggle="modal" onclick="showModal(@items.Customer_Enquiry_Id)" data-bs-target="#exampleblackModal">Follow Up</button>
+                                            }
+                                            else
+                                            {
+                                                <button type="button" class="btn btn-success">Completed</button>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+
+                <div class="col">
+                    <!-- Modal -->
+                    <div class="modal fade" id="exampleblackModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered ">
+                            <div class="modal-content bg-black">
+                                <div class="modal-header">
+                                    <h5 class="modal-title text-white">Follow Up Lead</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body text-white">
+                                    <div id="EnquiryFollowUp"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    function showModal(Customer_Enquiry_Id) {
+
+        debugger
+        $.ajax({
+            url: '@Url.Action("EnquiryFollowUp", "Admin")',
+            type: 'GET',
+            data:
+            {
+                Customer_Enquiry_Id: Customer_Enquiry_Id
+            }
+
+        }).done(function (result) {
+
+            $('#EnquiryFollowUp').html(result);
+        });
+    };
+</script>

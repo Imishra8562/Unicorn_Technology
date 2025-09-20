@@ -1,0 +1,227 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <Name>DataBase</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectVersion>4.1</ProjectVersion>
+    <ProjectGuid>{594cc816-f936-45ff-9303-3d05d2e28a7c}</ProjectGuid>
+    <DSP>Microsoft.Data.Tools.Schema.Sql.Sql130DatabaseSchemaProvider</DSP>
+    <OutputType>Database</OutputType>
+    <RootPath>
+    </RootPath>
+    <RootNamespace>DataBase</RootNamespace>
+    <AssemblyName>DataBase</AssemblyName>
+    <ModelCollation>1033, CI</ModelCollation>
+    <DefaultFileStructure>BySchemaAndSchemaType</DefaultFileStructure>
+    <DeployToDatabase>True</DeployToDatabase>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <TargetLanguage>CS</TargetLanguage>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <SqlServerVerification>False</SqlServerVerification>
+    <IncludeCompositeObjects>True</IncludeCompositeObjects>
+    <TargetDatabaseSet>True</TargetDatabaseSet>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <OutputPath>bin\Release\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>False</TreatWarningsAsErrors>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <DefineDebug>false</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <OutputPath>bin\Debug\</OutputPath>
+    <BuildScriptName>$(MSBuildProjectName).sql</BuildScriptName>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <DefineDebug>true</DefineDebug>
+    <DefineTrace>true</DefineTrace>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">11.0</VisualStudioVersion>
+    <!-- Default to the v11.0 targets path if the targets file for the current VS version is not found -->
+    <SSDTExists Condition="Exists('$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets')">True</SSDTExists>
+    <VisualStudioVersion Condition="'$(SSDTExists)' == ''">11.0</VisualStudioVersion>
+  </PropertyGroup>
+  <Import Condition="'$(SQLDBExtensionsRefPath)' != ''" Project="$(SQLDBExtensionsRefPath)\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <Import Condition="'$(SQLDBExtensionsRefPath)' == ''" Project="$(MSBuildExtensionsPath)\Microsoft\VisualStudio\v$(VisualStudioVersion)\SSDT\Microsoft.Data.Tools.Schema.SqlTasks.targets" />
+  <ItemGroup>
+    <Folder Include="Properties" />
+    <Folder Include="dbo" />
+    <Folder Include="dbo\Functions" />
+    <Folder Include="dbo\Stored Procedures" />
+    <Folder Include="dbo\Tables" />
+    <Folder Include="dbo\Types" />
+    <Folder Include="dbo\Stored Procedures\Seo" />
+    <Folder Include="dbo\Stored Procedures\Seo\Home" />
+    <Folder Include="dbo\Stored Procedures\Seo\Blog" />
+    <Folder Include="dbo\Stored Procedures\Seo\Client" />
+    <Folder Include="dbo\Stored Procedures\Seo\Company" />
+    <Folder Include="dbo\Tables\seo" />
+    <Folder Include="dbo\Stored Procedures\Seo\Contact" />
+    <Folder Include="dbo\Tables\Blog" />
+  </ItemGroup>
+  <ItemGroup>
+    <Build Include="dbo\Tables\tbl_Client_Feedback.sql" />
+    <Build Include="dbo\Tables\tbl_Customer_Comment.sql" />
+    <Build Include="dbo\Tables\tbl_Customer_Demo.sql" />
+    <Build Include="dbo\Tables\tbl_Customer_Enquiry.sql" />
+    <Build Include="dbo\Tables\tbl_Demo_Follow_Up.sql" />
+    <Build Include="dbo\Tables\tbl_Enquiry_Follow_Up.sql" />
+    <Build Include="dbo\Tables\tbl_Gallery.sql" />
+    <Build Include="dbo\Tables\tbl_Portfolio.sql" />
+    <Build Include="dbo\Tables\tbl_Product.sql" />
+    <Build Include="dbo\Tables\tbl_Tutorial_Video.sql" />
+    <Build Include="dbo\Tables\tbl_User.sql" />
+    <Build Include="dbo\Tables\tbl_User_Role.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_User.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Tutorial_Video.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Product.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Portfolio.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Gallery.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Enquiry_Follow_Up.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Demo_Follow_Up.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Customer_Enquiry.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Client_Feedback.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Blog.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_User_Role.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_User.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Tutorial_Video.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Product.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Portfolio.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Gallery.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Enquiry_Follow_Up.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Demo_Follow_Up.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Customer_Enquiry.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Customer_Demo.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Customer_Comment.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Client_Feedback.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Blog.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_User.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Tutorial_Video.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Product.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Portfolio.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Gallery.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Enquiry_Follow_Up.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Demo_Follow_Up.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Customer_Enquiry.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Customer_Demo.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Customer_Comment.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Client_Feedback.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Blog.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Authenticate_User.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_User.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Tutorial_Video.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Product.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Portfolio.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Gallery.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Enquiry_Follow_Up.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Demo_Follow_Up.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Customer_Enquiry.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Customer_Demo.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Customer_Comment.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Client_Feedback.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Blog.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Customer_Demo.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Blog_Category.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Blog_Category.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Blog_Category.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Blog_Category.sql" />
+    <Build Include="dbo\Tables\tbl_Status.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Status.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Status.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Status.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Status.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Customer_Comment.sql" />
+    <Build Include="dbo\Tables\tbl_Software_Feature_Module_Details.sql" />
+    <Build Include="dbo\Tables\tbl_Software_Feature_Module.sql" />
+    <Build Include="dbo\Tables\tbl_Products_Details.sql" />
+    <Build Include="dbo\Tables\tbl_Products.sql" />
+    <Build Include="dbo\Tables\tbl_Product_Overview.sql" />
+    <Build Include="dbo\Tables\tbl_Product_Feature.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Product_Feature.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Software_Feature_Module_Details.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Software_Feature_Module.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Products_Details.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Products.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Product_Overview.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Product_Feature.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Product_Overview.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Products.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Products_Details.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Software_Feature_Module.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Software_Feature_Module_Details.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Product_Feature.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Product_Overview.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Products.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Products_Details.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Software_Feature_Module.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Software_Feature_Module_Details.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Product_Feature.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Product_Overview.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Products.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Products_Details.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Software_Feature_Module.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Software_Feature_Module_Details.sql" />
+    <Build Include="dbo\Tables\tbl_Banner.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Banner.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Banner.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Banner.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Banner.sql" />
+    <Build Include="dbo\Tables\tbl_Banner_Heading_List.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Banner_Heading_List.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Banner_Heading_List.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Banner_Heading_List.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Banner_Heading_List.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Faq_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Faq_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Faq_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Faq_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Home\sp_Add_Home_Page_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Home\sp_List_Home_Page_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Home\sp_Update_Home_Page_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Home\sp_Delete_Home_Page_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Blog\sp_Add_Blog_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Blog\sp_List_Blog_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Blog\sp_Update_Blog_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Blog\sp_Delete_Blog_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Company\sp_Add_Company_Profile_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Company\sp_Delete_Company_Profile_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Company\sp_List_Company_Profile_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Company\sp_Update_Company_Profile_Seo.sql" />
+    <Build Include="dbo\Tables\seo\tbl_Blog_Seo.sql" />
+    <Build Include="dbo\Tables\seo\tbl_Client_Seo.sql" />
+    <Build Include="dbo\Tables\seo\tbl_Company_Profile_Seo.sql" />
+    <Build Include="dbo\Tables\seo\tbl_Faq_Seo.sql" />
+    <Build Include="dbo\Tables\seo\tbl_Home_Page_Seo.sql" />
+    <Build Include="dbo\Tables\seo\tbl_Contact_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Client\sp_Add_Client_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Client\sp_Delete_Client_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Client\sp_List_Client_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Client\sp_Update_Client_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Contact\sp_Add_Contact_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Contact\sp_Delete_Contact_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Contact\sp_List_Contact_Seo.sql" />
+    <Build Include="dbo\Stored Procedures\Seo\Contact\sp_Update_Contact_Seo.sql" />
+    <Build Include="dbo\Tables\Blog\tbl_Blog.sql" />
+    <Build Include="dbo\Tables\Blog\tbl_Blog_Category.sql" />
+    <Build Include="dbo\Tables\Blog\tbl_Blog_FAQ.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Add_Blog_FAQ.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Update_Blog_FAQ.sql" />
+    <Build Include="dbo\Stored Procedures\sp_List_Blog_FAQ.sql" />
+    <Build Include="dbo\Stored Procedures\sp_Delete_Blog_FAQ.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="DataBase.publish.xml" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,263 @@
+﻿@model Web.Models.AdminModel
+@{
+    ViewBag.Title = "AdminDashboard";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPage.cshtml";
+    int i = 0;
+}
+
+
+<div class="page-wrapper">
+    <div class="page-content">
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-2 row-cols-xl-4">
+            <div class="col">
+                <div class="card radius-10">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            @if (Model.List_CustomerDemo_Obj != null && Model.List_CustomerDemo_Obj.Count >= 0)
+                            {
+                                <div>
+                                    <p class="mb-0 text-white"> Software Demo Lead</p>
+                                    <h4 class="my-1 text-white">@Model.List_CustomerDemo_Obj.Count()</h4>
+                                    <p class="mb-0 font-13 text-white"><i class="bx bxs-up-arrow align-middle"></i>0.5K from last month</p>
+                                </div>
+                                <div class="widgets-icons bg-light-transparent text-white ms-auto">
+                                    <i class="bx bxs-user"></i>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card radius-10">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            @if (Model.List_DemoFollowUp_Obj != null && Model.List_DemoFollowUp_Obj.Count >= 0)
+                            {
+                                <div>
+                                    <p class="mb-0 text-white">Software Demo Follow up</p>
+                                    <h4 class="my-1 text-white">@Model.List_DemoFollowUp_Obj.Count()</h4>
+                                    <p class="mb-0 font-13 text-white"><i class="bx bxs-up-arrow align-middle"></i>0.3K from last month</p>
+                                </div>
+                                <div class="widgets-icons bg-light-transparent text-white ms-auto">
+                                    <i class="bx bxs-group"></i>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card radius-10">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center">
+                            @if (Model.List_CustomerEnquiry_Obj != null && Model.List_CustomerEnquiry_Obj.Count >= 0)
+                            {
+                                <div>
+                                    <p class="mb-0 text-white"> Customer Enquiry</p>
+                                    <h4 class="my-1 text-white">@Model.List_CustomerEnquiry_Obj.Count()</h4>
+                                    <p class="mb-0 font-13 text-white"><i class="bx bxs-up-arrow align-middle"></i>1.6K from last month</p>
+                                </div>
+                                <div class="widgets-icons bg-light-transparent text-white ms-auto">
+                                    <i class="bx bxs-user"></i>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card radius-10">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            @if (Model.List_EnquiryFollowUp_Obj != null && Model.List_EnquiryFollowUp_Obj.Count >= 0)
+                            {
+                                <div>
+                                    <p class="mb-0 text-white">Enquiry Follow up</p>
+                                    <h4 class="my-1 text-white">@Model.List_EnquiryFollowUp_Obj.Count()</h4>
+                                    <p class="mb-0 font-13 text-white"><i class="bx bxs-up-arrow align-middle"></i>12.2% from last month</p>
+                                </div>
+                                <div class="widgets-icons bg-light-transparent text-white">
+                                    <i class="bx bxs-group"></i>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col">
+                <div class="card radius-10">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            @if (Model.List_Portfolio_Obj != null && Model.List_Portfolio_Obj.Count >= 0)
+                            {
+                                <div>
+                                    <p class="mb-0 text-white">Portfolio Added</p>
+                                    <h4 class="my-1 text-white">@Model.List_Portfolio_Obj.Count()</h4>
+                                    <p class="mb-0 font-13 text-white"><i class="bx bxs-up-arrow align-middle"></i>3 from last month</p>
+                                </div>
+                                <div class="widgets-icons bg-light-transparent text-white">
+                                    <i class="bx bxs-group"></i>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card radius-10">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            @if (Model.List_Gallery_Obj != null && Model.List_Gallery_Obj.Count >= 0)
+                            {
+                                <div>
+                                    <p class="mb-0 text-white">Gallery Added</p>
+                                    <h4 class="my-1 text-white">@Model.List_Gallery_Obj.Count()</h4>
+                                    <p class="mb-0 font-13 text-white"><i class="bx bxs-up-arrow align-middle"></i>12 from last month</p>
+                                </div>
+                                <div class="widgets-icons bg-light-transparent text-white">
+                                    <i class="bx bxs-group"></i>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="card radius-10">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-between">
+                            @if (Model.List_TutorialVideo_Obj != null && Model.List_TutorialVideo_Obj.Count >= 0)
+                            {
+                                <div>
+                                    <p class="mb-0 text-white">Tutorial Video Added</p>
+                                    <h4 class="my-1 text-white">@Model.List_TutorialVideo_Obj.Count()</h4>
+                                    <p class="mb-0 font-13 text-white"><i class="bx bxs-up-arrow align-middle"></i>12.2% from last month</p>
+                                </div>
+                                <div class="widgets-icons bg-light-transparent text-white">
+                                    <i class="bx bxs-group"></i>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br />
+        <br />
+        <div class="row">
+            <div class="col-12 col-lg-6 col-xl-6">
+                <div class="row">
+                    <div class="col-12 col-lg-6 col-xl-6">
+                        <div class="card radius-10 overflow-hidden">
+                            @if (Model.List_CustomerComment_Obj != null && Model.List_CustomerComment_Obj.Count >= 0)
+                            {
+                                <div class="card-body">
+                                    <p>Comment On Blog</p>
+                                    <h3>@Model.List_CustomerComment_Obj.Count()</h3>
+                                    <p class="mb-0">72% <span class="float-end">0.1K from last month</span></p>
+                                </div>
+                                <div class="progress-wrapper">
+                                    <div class="progress" style="height: 7px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <div class="card radius-10">
+                            @if (Model.List_ClientFeedback_Obj != null && Model.List_ClientFeedback_Obj.Count >= 0)
+                            {
+                                <div class="card-body">
+                                    <p>Client Feedback Added</p>
+                                    <h3>@Model.List_ClientFeedback_Obj.Count()</h3>
+                                    <p class="mb-0">72% <span class="float-end">0.2K from last month</span></p>
+                                </div>
+                                <div class="progress-wrapper">
+                                    <div class="progress" style="height: 7px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        
+                    </div>
+                    <div class="col-12 col-lg-6 col-xl-6">
+                        <div class="card radius-10">
+                            <div class="card-body text-center px-0">
+                                <h6 class="text-uppercase">Total Visitors</h6>
+                                <div class="chart-container-10 d-flex align-items-center justify-content-center">
+                                    <div id="total-visitors"></div>
+                                </div>
+                            </div>
+                            <div class="card-footer border-0 bg-transparent">
+                                <div class="row align-items-center text-center">
+                                    <div class="col border-end">
+                                        <h5 class="mb-0">363</h5>
+                                        <small class="extra-small-font">Last Week</small>
+                                    </div>
+                                    <div class="col">
+                                        <h5 class="mb-0">985</h5>
+                                        <small class="extra-small-font">Last Month</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--end row-->
+            </div>
+
+
+            <div class="col-12 col-lg-6 col-xl-6">
+                <div class="row">
+                    <div class="col-12 col-lg-6 col-xl-6">
+                        <div class="card radius-10 overflow-hidden">
+                            @if (Model.List_Product_Obj != null && Model.List_Product_Obj.Count > 0)
+                            {
+                                <div class="card-body">
+                                    <p>No of Software Added</p>
+                                    <h3>@Model.List_Product_Obj.Count()</h3>
+                                    <p class="mb-0">72% <span class="float-end"></span></p>
+                                </div>
+                                <div class="progress-wrapper">
+                                    <div class="progress" style="height: 7px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-6 col-xl-6">
+                        <div class="card radius-10 overflow-hidden">
+                            @if (Model.List_Blog_Obj != null && Model.List_Blog_Obj.Count > 0)
+                            {
+                                <div class="card-body">
+                                    <p>No of Blog Added</p>
+                                    <h3>@Model.List_Blog_Obj.Count()</h3>
+                                    <p class="mb-0">72% <span class="float-end">50 from last 6 month</span></p>
+                                </div>
+                                <div class="progress-wrapper">
+                                    <div class="progress" style="height: 7px;">
+                                        <div class="progress-bar" role="progressbar" style="width: 75%"></div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                    <div class="col-12 col-lg-12 col-xl-12">
+                        <div class="card radius-10">
+                            <div class="card-body">
+                                <p class="visually-hidden">List Subscribers</p>
+                                <div id="list-subscribers"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+

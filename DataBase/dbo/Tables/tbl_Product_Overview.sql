@@ -1,0 +1,20 @@
+﻿CREATE TABLE [dbo].[tbl_Product_Overview]
+(
+[Product_Overview_Id] INT IDENTITY (1,1) NOT NULL,
+[Product_Overview_Code] NVARCHAR (50) NOT NULL UNIQUE,
+[FK_Products_Id] INT NULL,
+[Product_Overview_Heading] NVARCHAR(MAX) NULL,
+[Product_Overview_Description] NVARCHAR(MAX) NULL,
+[Product_Overview_Logo] NVARCHAR(MAX) NULL,
+
+[Created_On] DATETIME NOT NULL DEFAULT(GETDATE()),
+[Created_By] INT NOT NULL,
+[Created_IP] NVARCHAR(MAX) NULL,
+[Modified_On] DATETIME NULL DEFAULT(NULL),
+[Modified_By] INT NULL DEFAULT(NULL),
+[Modified_IP] NVARCHAR(MAX) NULL,
+[Is_Active] BIT NOT NULL DEFAULT(1)
+
+ CONSTRAINT[PK_tbl_Product_Overview] PRIMARY KEY CLUSTERED ([Product_Overview_Id] ASC) 
+ WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]) ON [PRIMARY]
+ 

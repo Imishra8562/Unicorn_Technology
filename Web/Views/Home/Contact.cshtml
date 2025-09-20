@@ -1,0 +1,199 @@
+﻿@model Web.Models.HomeModel
+@{
+    ViewBag.Title = "Contact";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var Message = TempData["DisplayMessage"] ?? string.Empty;
+}
+<head>
+    <title>@Model.Contact_Seo_Obj.Page_Title"</title>
+    <meta name="description" content="@Model.Contact_Seo_Obj.Description"/>
+    <meta name="keywords" content="@Model.Contact_Seo_Obj.Keyword"/>
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://unicorntechnology.co.in/@Model.Contact_Seo_Obj.Contact_Page_Link">
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:url" content="https://unicorntechnology.co.in/@Model.Contact_Seo_Obj.Contact_Page_Link"/>
+    <meta property="og:site_name" content="UNICORN TECHNOLOGY" />
+    <meta property="og:title" content="@Model.Contact_Seo_Obj.Og_Title"/>
+    <meta property="og:description" content="@Model.Contact_Seo_Obj.Og_Description"/>
+    <meta property="og:image" content="https://unicorntechnology.co.in/@Model.Contact_Seo_Obj.Og_Image.Replace(" ~ /", "" )"/>
+    <meta property="og:image:alt" content="@Model.Contact_Seo_Obj.Alt_Og_Image"/>
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@Model.Contact_Seo_Obj.Page_Title"/>
+    <meta name="twitter:description" content="@Model.Contact_Seo_Obj.Description"/>
+    <meta name="twitter:image" content="https://unicorntechnology.co.in/@Model.Contact_Seo_Obj.Og_Image.Replace(" ~ /", "" )"/>
+    <meta name="twitter:image:width" content="1200" />
+    <meta name="twitter:image:height" content="630" />
+</head>
+<div class="inner-banner">
+    <a href="#contact" class="down-arrow">
+        <img src="~/Content/assets/images/icons/down-arrow.svg" alt="image">
+    </a>
+    <div class="bread-shape-left">
+        <img src="~/Content/assets/images/bg/bread-shape-1.svg" alt="image">
+    </div>
+    <div class="bread-shape-right">
+        <img src="~/Content/assets/images/bg/bread-shape-2.svg" alt="image">
+    </div>
+    <div class="container">
+        <div class="row d-flex justify-content-center align-items-center text-center">
+            <div class="col-md-12">
+                <h1 class="inner-banner-title wow fadeInLeft" data-wow-duration="1.5s" data-wow-delay=".2s">Contact Us</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb gap-3">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Home","Home")">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Contact Us</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="contact-section pt-120 pb-120" id="contact">
+    <div class="container contact-three-wrapper sibling-two">
+        <div class="row align-items-end">
+            <div class="col-lg-7 col-md-6 col-sm-12">
+                <div class="section-title-four text-center mb-50">
+                    <span>Need Contact</span>
+                    <h2>Contact With <span>Experts</span></h2>
+                </div>
+                @using (Html.BeginForm("SaveCustomerEnquiry", "Customer", FormMethod.Post, new { @class = "form-style-one sibling-five", @onsubmit = "return ValidateRecaptchaV3(event)" }))
+                {
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="form-inner">
+                                <div class="input-icon">
+                                    <i class='bx bx-user-circle'></i>
+                                </div>
+                                @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Name, new { @id = "name", @type = "text", @placeholder = "Full Name", @required = "required" })
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-inner">
+                                <div class="input-icon">
+                                    <i class='bx bx-phone-call'></i>
+                                </div>
+                                @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Mobile_No, new { @id = "phone", @type = "text", @placeholder = "Mobile No", @maxlength = "15", @onkeypress = "return isNumber(event,this)", @required = "required" })
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="form-inner">
+                                <div class="input-icon">
+                                    <i class='bx bx-envelope'></i>
+                                </div>
+                                @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Email, new { @id = "email", @type = "email", @placeholder = "Email Id", @required = "required" })
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-inner">
+                                <div class="input-icon">
+                                    <i class='bx bx-message'></i>
+                                </div>
+                                @Html.TextAreaFor(m => m.CustomerEnquiry_Obj.Message, new { @id = "message", @type = "text", @placeholder = "What software do you find appealing?" })
+                            </div>
+                        </div>
+
+                        <!-- Add hidden input for recaptcha token -->
+                        <input type="hidden" id="captchaToken" name="captchaToken" />
+
+                        <div class="col-lg-2">
+                            <button type="submit" class="eg-btn btn--primary-three btn--lg w-100" style="border-radius: 1rem;">Send</button>
+                        </div>
+                    </div>
+                }
+            </div>
+            <div class="col-lg-5 col-md-6 col-sm-12">
+                <div class="contact-info-block style-two">
+                    <div class="working-hour-title sibling-three">
+                        <h3>Working Hours:</h3>
+                        <div class="title-vector">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <ul class="working-list working-list-two sibling-two">
+                        <li><span>Mon to Sat </span><span>: 10AM - 7:00PM</span></li>
+                        <li><span>Sunday </span><span>: Closed</span></li>
+                    </ul>
+                    <hr class="separator">
+                    <div class="expert-info-two sibling-two">
+                        <div class="expert-phone">
+                            <div class="icon">
+                                <img src="~/Content/assets/images/icons/phone-icon3.svg" alt="image">
+                            </div>
+                            <div class="expert-number">
+                                <span>Call Now</span>
+                                <a href="tel:+91 8370897880">+91 8370897880</a>
+                            </div>
+                        </div>
+                        <span class="or py-1"></span>
+                        <div class="expert-phone">
+                            <div class="icon">
+                                <img src="~/Content/assets/images/icons/email-icon3.svg" alt="image">
+                            </div>
+                            <div class="expert-number">
+                                <span>Email Now</span>
+                                <a href="mailto:info@unicorntechnology.co.in">info@unicorntechnology.co.in</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="location-section pb-120">
+    <div class="container">
+        <div class="row justify-content-center gy-4">
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="office-location-signle">
+                    <a class="map-button" data-bs-toggle="modal" href="#exampleModalToggle0" role="button" data-cursor="Salt Lake">
+                        <i class="bi bi-geo-alt"></i>
+                        <h5>View Map</h5>
+                        <img src="~/Content/assets/images/icons/location-arrow.svg" alt="image">
+                    </a>
+                    <div class="content">
+                        <h3>Millennium City IT Park</h3>
+                        <p>KOLKATA, 700091 <br> WEST BENGAL, INDIA</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="office-location-signle">
+                    <a class="map-button" data-bs-toggle="modal" href="#exampleModalToggle01" role="button" data-cursor="Kasba">
+                        <i class="bi bi-geo-alt"></i>
+                        <h5>View Map</h5>
+                        <img src="~/Content/assets/images/icons/location-arrow.svg" alt="image">
+                    </a>
+                    <div class="content">
+                        <h3>Kasba </h3>
+                        <p>KOLKATA, 700042 <br> WEST BENGAL, INDIA</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-12">
+                <div class="office-location-signle">
+                    <a class="map-button" data-bs-toggle="modal" href="#exampleModalToggle02" role="button" data-cursor="Bhubaneswar">
+                        <i class="bi bi-geo-alt"></i>
+                        <h5>View Map</h5>
+                        <img src="~/Content/assets/images/icons/location-arrow.svg" alt="image">
+                    </a>
+                    <div class="content">
+                        <h3>Kailash Vihar, Infocity</h3>
+                        <p>BHUBANESHWAR, 751021 <br> ODISHA, INDIA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+

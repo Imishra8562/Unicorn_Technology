@@ -1,0 +1,258 @@
+﻿@model Web.Models.HomeModel
+@{
+    ViewBag.Title = "Company";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<head>
+    <title> @Model.Company_Profile_Seo_Obj.Page_Title</title>
+    <meta name="keyword" content="@Model.Company_Profile_Seo_Obj.Keyword" />
+    <meta name="description" content="@Model.Company_Profile_Seo_Obj.Description" />
+    <meta name=news_keywords content="@Model.Company_Profile_Seo_Obj.Keyword">
+    <meta name=standout content="@Model.Company_Profile_Seo_Obj.Description">
+    <meta property="og:url" content="https://unicorntechnology.co.in/@Model.Company_Profile_Seo_Obj.Company_Page_Link" />
+    <meta property=og:site_name content="UNICORN TECHNOLOGY">
+    <meta property=og:see_also content=https://unicorntechnology.co.in/Home/Company />
+    <meta property=og:see_also content=https://unicorntechnology.co.in/Home/Contact />
+    <meta property="og:image" content="https://unicorntechnology.co.in/@Model.Company_Profile_Seo_Obj.Og_Image.Replace("~/", "")" />
+    <meta property=og:image:url content="https://unicorntechnology.co.in/@Model.Company_Profile_Seo_Obj.Og_Image.Replace("~/",  "" )" />
+    <meta property="og:image:secure_url" content="https://unicorntechnology.co.in/@Model.Company_Profile_Seo_Obj.Og_Image.Replace(" ~ /", "" )" />
+    <meta property="og:title" content="@Model.Company_Profile_Seo_Obj.Og_Title" />
+    <meta property="og:description" content="@Model.Company_Profile_Seo_Obj.Og_Description" />
+    <meta property="og:image:alt" content="@Model.Company_Profile_Seo_Obj.Alt_Og_Image" />
+    <meta property=og:image:type content=image/jpeg>
+    <meta property=og:image:width content=1200>
+    <meta property=og:image:height content=630>
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://unicorntechnology.co.in/@Model.Company_Profile_Seo_Obj.Company_Page_Link" />
+    <meta property="twitter:title" content="@Model.Company_Profile_Seo_Obj.Page_Title">
+    <meta property="twitter:description" content="@Model.Company_Profile_Seo_Obj.Description">
+    <meta property="twitter:image" content="https://unicorntechnology.co.in/@Model.Company_Profile_Seo_Obj.Og_Image.Replace(" ~ /", "" )">
+    <meta name=twitter:image:width content=1200>
+    <meta name=twitter:image:height content=630>
+    <link rel="canonical" href="https://unicorntechnology.co.in/@Model.Company_Profile_Seo_Obj.Company_Page_Link">
+    <link href="~/Content/assets/css/timeline.css" rel="stylesheet" />
+</head>
+<div class="inner-banner">
+    <a href="#about" class="down-arrow">
+        <img src="~/Content/assets/images/icons/down-arrow.svg" alt="image">
+    </a>
+    <div class="bread-shape-left">
+        <img src="~/Content/assets/images/bg/bread-shape-1.svg" alt="image">
+    </div>
+    <div class="bread-shape-right">
+        <img src="~/Content/assets/images/bg/bread-shape-2.svg" alt="image">
+    </div>
+    <div class="container">
+        <div class="row d-flex justify-content-center align-items-center text-center">
+            <div class="col-md-6">
+                <h1 class="inner-banner-title wow fadeInLeft" data-wow-duration="1.5s" data-wow-delay=".2s">About Us</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb gap-3">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Home","Home")">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">About Us</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="about-secion pl-110 pr-110 pt-120 pb-5" id="about">
+    <div class="container-fluid about-five-quote">
+        <div class="row align-items-start justify-content-center">
+            <div class="col-xl-5 col-lg-5 order-lg-1 order-2">
+                <div class="about-five-image">
+                    <img src="~/Content/assets/images/Software_Image/Unicorn_Technology_Image.webp" alt="Unicorn Technology Company Profile" style="border-radius: 1rem;">
+                </div>
+            </div>
+            <div class="col-xl-7 col-lg-7 ps-xl-5 ps-lg-3 order-lg-2 order-1">
+                <div class="section-title-four style-two text-start mb-15">
+                    <span class="linear-text-two">Get to Know</span>
+                    <h1>Change Business  <span class="linear-text-two"> Strategy.</span> </h1>
+                </div>
+                <p class="mb-2"> You can find everything you need for software development at unicorn technology. We are the greatest software developers and can address any issues you may have with software. We are distinctivedue to our depth of knowledge and professionalism in the subject. Our software also offers a great deal of variety. We put our customers first and have all the solutions to your problems with "Microfinance", "Nidhi Banking", "NBFC", and "Cooperative" software. At our firm, you may get answers to any of your questions. </p>
+                <p>For customers all around the world, Unicorn Technologies is a major supplier of banking software solutions. Our Our team of developers delivers great performance and go above and beyond your expectations, whether you need customized software solutions. We achieve this by constant innovation, open communication, consistency, and dedication to your company's success.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="port-detials-section case-study-section pb-20">
+    <div class="container">
+        <div class="row gy-4 align-items-end mb-60">
+            <div class="col-lg-8">
+                <div class="benefit-block">
+                    <h2><span>Our </span>Mission</h2>
+                    <span><img src="~/Content/assets/images/icons/arro-long.svg" alt="arro-long" /></span>
+                    <p>We are equally responsible for any project we take on and always strive to innovate. We aim to deliver world-class technical services and solutions to our clients using our extensive experience and adaptable business strategies. We have included cutting-edge software like Microfinance, Nidhi, Cooperative Society, and NBFC as part of our growing plan. We continue to uphold Transparency as one of our organisational pillars. For that, our software specialists concentrate on being open and honest at all times.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="benefit-block" style="display: flex; justify-content: center;">
+                    <img src="~/Content/assets/images/Software_Image/Unicorn_Technology_mission.webp" alt="Unicorn Technology Mission" style="border-radius: 1rem; width:50%" />
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div>
+                    <h2><span>Our </span>Vision</h2>
+                    <span><img src="~/Content/assets/images/icons/arro-long.svg" alt="arro-long" /></span>
+                    <p>At Unicorn Technologies, we want to assist our clients' businesses prosper on all fronts by bringing technical solutions to them. Our goal is to offer clients software that combines the appropriate technologies to meet their various demands. We've served more than 100 clients in five different countries for the past five years. As experts in Banking Software solutions, we strive to empower concepts with cutting-edge technology to achieve success.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="benefit-block" style="display: flex; justify-content: center;">
+                    <img src="~/Content/assets/images/Software_Image/Unicorn_Technology_vision.webp" alt="Unicorn Technology Vision" style="border-radius: 1rem; width: 50%" />
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="benefit-block">
+                    <h2><span>Core </span>Value</h2>
+                    <span><img src="~/Content/assets/images/icons/arro-long.svg" alt="icons" /></span>
+                    <p>We have a varied and also strong leadership team. A larger presence promotes better work, which makes the client pleased. To generate the greatest concepts and solutions, we encourage working in a transparent and cooperative atmosphere where knowledge sharing and innovation are part of our daily routine.”.</p>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="benefit-block" style="display: flex; justify-content: center;">
+                    <img src="~/Content/assets/images/Software_Image/Unicorn_Technology_core-value.webp" alt="Unicorn Technology Core Value" style="border-radius: 1rem; width: 50%" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="work-process-six-section pb-120  overflow-hidden">
+    <div class="container-fluid">
+        <div class="row justify-content-center mb-50">
+            <div class="col-lg-10">
+                <div class="section-title-four text-center ">
+                    <span class="linear-text-two">Working Process</span>
+                    <h2>How Do We <span class="linear-text-two">Work</span></h2>
+                </div>
+            </div>
+        </div>
+        <div class="work-six-wrapper d-flex align-items-center justify-content-xxl-between justify-content-center flex-xxl-nowrap flex-wrap">
+            <div class="work-process-six">
+                <div class="work-process-curve2">
+                    <img src="~/Content/assets/images/bg/work-six-curve.svg" alt="image">
+                </div>
+                <div class="work-process-six-icon">
+                    <img src="~/Content/assets/images/icons/work-icon6-1.svg" alt="Software Analysis">
+                </div>
+                <div class="work-process-six-info">
+                    <h3>Software Analysis</h3>
+                    <p>Firstly we analyze<br /> the requirement of <br />software.</p>
+                </div>
+            </div>
+            <div class="work-six-step d-xl-flex d-none flex-column">
+                <h3>01</h3>
+                <img src="~/Content/assets/images/icons/step-arrow.svg" alt="image">
+            </div>
+            <div class="work-process-six">
+                <div class="work-process-curve2">
+                    <img src="~/Content/assets/images/bg/work-six-curve.svg" alt="image">
+                </div>
+                <div class="work-process-six-icon">
+                    <img src="~/Content/assets/images/icons/work-icon6-2.svg" alt="Software Planning">
+                </div>
+                <div class="work-process-six-info">
+                    <h3>Planning</h3>
+                    <p>We clearly communicate our intentions during the planning phase.</p>
+                </div>
+            </div>
+            <div class="work-six-step d-xl-flex d-none flex-column">
+                <h3>02</h3>
+                <img src="~/Content/assets/images/icons/step-arrow.svg" alt="image">
+            </div>
+            <div class="work-process-six">
+                <div class="work-process-curve2">
+                    <img src="~/Content/assets/images/bg/work-six-curve.svg" alt="image">
+                </div>
+                <div class="work-process-six-icon">
+                    <img src="~/Content/assets/images/icons/work-icon6-3.svg" alt="Implementation">
+                </div>
+                <div class="work-process-six-info">
+                    <h3>Implementation</h3>
+                    <p>Execute the strategy and launch your company to the world..</p>
+                </div>
+            </div>
+            <div class="work-six-step d-xl-flex d-none flex-column">
+                <h3>03</h3>
+                <img src="~/Content/assets/images/icons/step-arrow.svg" alt="image">
+            </div>
+            <div class="work-process-six">
+                <div class="work-process-curve2">
+                    <img src="~/Content/assets/images/bg/work-six-curve.svg" alt="image">
+                </div>
+                <div class="work-process-six-icon">
+                    <img src="~/Content/assets/images/icons/work-icon6-4.svg" alt="24 /7 Support">
+                </div>
+                <div class="work-process-six-info">
+                    <h3>Support</h3>
+                    <p>Full support after <br />Post-Project<br /> delivery</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="testimonial-section mobile-padding pb-120 pt-120">
+    <div class="container">
+        <div class="row justify-content-center mb-50">
+            <div class="col-lg-10">
+                <div class="section-title-four sibling-two text-center">
+                    <div class="section-subtitle d-flex justify-content-center">
+                        <img src="~/Content/assets/images/icons/title-shape-before.svg" alt="title-shape">
+                        Testimonials
+                        <img src="~/Content/assets/images/icons/title-shape-after.svg" alt="title-shape">
+                    </div>
+                    <h2 style="margin-bottom:-60px;">What Do Our <span>Clients</span> Say</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            <div class="row justify-content-center align-items-center">
+                <div class="col-lg-6 col-md-6 d-flex justify-content-center align-items-center text-center">
+                    <div class="swiper testi-image-slider3">
+                        <div class="swiper-wrapper">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-10">
+                <div class="swiper testi-content-slider3">
+                    <div class="swiper-wrapper">
+                        @foreach (var item in Model.List_ClientFeedback_Obj)
+                        {
+                            <div class="swiper-slide">
+                                <div class="testi-single-three">
+                                    <p>
+                                        @item.Client_Description
+                                    </p>
+                                    <div class="testi-three-author">
+                                        <h4>@item.Client_Name</h4>
+                                        <p>@item.Client_Organization</p>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-12">
+                <div class="slider-arrows arrow-style-two testi-three-arrow d-lg-flex d-none justify-content-between gap-4">
+                    <div class="swiper-prev-arrow testi-three-prev" tabindex="0" role="button" aria-label="Previous slide">
+                        <img src="~/Content/assets/images/icons/arrow-left4.svg" alt="arrow-left4">
+                    </div>
+                    <div class="swiper-next-arrow testi-three-next" tabindex="0" role="button" aria-label="Next slide">
+                        <img src="~/Content/assets/images/icons/arrow-right4.svg" alt="arrow-left4">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+

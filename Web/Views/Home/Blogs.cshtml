@@ -1,0 +1,117 @@
+﻿@model Web.Models.HomeModel
+@{
+    ViewBag.Title = "Blogs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<head>
+        <title>@Model.Blog_Seo_Obj.Page_Title</title>
+        <meta name="keyword" content="@Model.Blog_Seo_Obj.Keyword" />
+        <meta name="description" content="@Model.Blog_Seo_Obj.Description." />
+        <meta name=news_keywords content="Unicorn Technology">
+        <meta name=standout content="You can find everything you need for software development at Unicorn Technology.We put our customers first and have all the solutions to your problems with Microfinance, Nidhi Banking, NBFC and Cooperative software.">
+        <meta property="og:url" content="https://unicorntechnology.co.in/@Model.Blog_Seo_Obj.Blog_Page_Link" />
+        <meta property=og:site_name content="UNICORN TECHNOLOGY">
+        <meta property=og:see_also content=https://unicorntechnology.co.in/Home/Blogs />
+        <meta property=og:see_also content=https://unicorntechnology.co.in/Home/Contact />
+        <meta property="og:image" content="https://unicorntechnology.co.in/Content/assets/images/unicorn-logo-new.png" />
+        <meta property=og:image:url content="https://unicorntechnology.co.in/Content/assets/images/@Model.Blog_Seo_Obj.Og_Image" />
+        <meta property="og:image:secure_url" content="https://unicorntechnology.co.in/Content/assets/images/unicorn-logo-new.png" />
+        <meta property="og:title" content="@Model.Blog_Seo_Obj.Og_Title" />
+        <meta property="og:description" content="@Model.Blog_Seo_Obj.Og_Description" />
+        <meta property="og:image:alt" content="@Model.Blog_Seo_Obj.Alt_Og_Image" />
+        <meta property=og:image:type content=image/jpeg>
+        <meta property=og:image:width content=1200>
+        <meta property=og:image:height content=630>
+        <meta property="twitter:card" content="summary_large_image">
+        <meta property="twitter:url" content="https://unicorntechnology.co.in/@Model.Blog_Seo_Obj.Blog_Page_Link" />
+        <meta property="twitter:title" content="Unicorn Technology">
+        <meta property="twitter:description" content="You can find everything you need for software development at Unicorn Technology.We put our customers first and have all the solutions to your problems with Microfinance, Nidhi Banking, NBFC and Cooperative software.">
+        <meta property="twitter:image" content="https://unicorntechnology.co.in/Content/assets/images/unicorn-logo-new.png">
+        <meta name=twitter:image:width content=1200>
+        <meta name=twitter:image:height content=630>
+        <link rel="canonical" href="https://unicorntechnology.co.in/@Model.Blog_Seo_Obj.Blog_Page_Link">
+</head>
+<div class="inner-banner">
+    <a href="#blog" class="down-arrow">
+        <img src="~/Content/assets/images/icons/down-arrow.svg" alt="image">
+    </a>
+    <div class="bread-shape-left">
+        <img src="~/Content/assets/images/bg/bread-shape-1.svg" alt="image">
+    </div>
+    <div class="bread-shape-right">
+        <img src="~/Content/assets/images/bg/bread-shape-2.svg" alt="image">
+    </div>
+    <div class="container">
+        <div class="row d-flex justify-content-center align-items-center text-center">
+            <div class="col-md-12">
+                <h1 class="inner-banner-title wow fadeInLeft" data-wow-duration="1.5s" data-wow-delay=".2s"> Blog</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb gap-3">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Home","Home")">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page"> Blog</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="blog-section pt-120 pl-180 pr-180" id="blog">
+    <div class="container-fluid">
+        <div class="row justify-content-center mb-30">
+            @foreach (var items in Model.List_Blog_Obj)
+            {
+                <div class="boxes col-lg-4 col-md-6 col-sm-9">
+                    <div class="blog-two-single">
+                        <div class="blog-image">
+                            @if (!string.IsNullOrEmpty(items.Blog_Image))
+                            {
+                                <img src='@Url.Content(items.Blog_Image)' alt="image" title="" />
+                            }
+                            else
+                            {
+                            }
+                            <div class="blog-date">
+                                <span>@items.Created_On.Value.ToString("dd-MMM-yyyy")</span>
+                            </div>
+                        </div>
+                        <div class="blog-content pt-2">
+                            <h4><a href="@Url.Action("BlogDetails","Home", new { Blog_Link = items.Blog_Link})" data-cursor="Blog Details">@items.Blog_Heading</a></h4>
+                            <div class="explore-button with-border">
+                                <a href="@Url.Action("BlogDetails","Home", new { Blog_Link = items.Blog_Link})">
+                                    <img src="~/Content/assets/images/icons/button-arrow-linear.svg" alt="image">Read more</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="row pb-120">
+            <nav class="pagination-wrap">
+                <ul class="pagination d-flex justify-content-center align-items-center gap-md-3 gap-2">
+                    <li class="page-item">
+                        <a class="page-link" href="#" tabindex="-1">
+                            <svg width="57" height="40" viewBox="0 0 57 40" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17.5 20C17.5 30.7696 26.2304 39.5 37 39.5C47.7696 39.5 56.5 30.7696 56.5 20C56.5 9.23045 47.7696 0.5 37 0.5C26.2304 0.5 17.5 9.23045 17.5 20Z" />
+                                <path d="M37 19.5C37.2761 19.5 37.5 19.7239 37.5 20C37.5 20.2761 37.2761 20.5 37 20.5V19.5ZM0.646446 20.3536C0.451183 20.1583 0.451183 19.8417 0.646446 19.6464L3.82843 16.4645C4.02369 16.2692 4.34027 16.2692 4.53553 16.4645C4.7308 16.6597 4.7308 16.9763 4.53553 17.1716L1.70711 20L4.53553 22.8284C4.7308 23.0237 4.7308 23.3403 4.53553 23.5355C4.34027 23.7308 4.02369 23.7308 3.82843 23.5355L0.646446 20.3536ZM37 20.5L1 20.5V19.5L37 19.5V20.5Z" />
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="page-item active" aria-current="page"><a class="page-link" href="#">01</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">02</a>
+                    </li>
+                    <li class="page-item"><a class="page-link" href="#">03</a></li>
+                    <li class="page-item">
+                        <a class="page-link" href="#">
+                            <svg width="57" height="40" viewBox="0 0 57 40" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M39.5 20C39.5 30.7696 30.7696 39.5 20 39.5C9.23045 39.5 0.5 30.7696 0.5 20C0.5 9.23045 9.23045 0.5 20 0.5C30.7696 0.5 39.5 9.23045 39.5 20Z" />
+                                <path d="M20 19.5C19.7239 19.5 19.5 19.7239 19.5 20C19.5 20.2761 19.7239 20.5 20 20.5V19.5ZM56.3536 20.3536C56.5488 20.1583 56.5488 19.8417 56.3536 19.6464L53.1716 16.4645C52.9763 16.2692 52.6597 16.2692 52.4645 16.4645C52.2692 16.6597 52.2692 16.9763 52.4645 17.1716L55.2929 20L52.4645 22.8284C52.2692 23.0237 52.2692 23.3403 52.4645 23.5355C52.6597 23.7308 52.9763 23.7308 53.1716 23.5355L56.3536 20.3536ZM20 20.5L56 20.5V19.5L20 19.5V20.5Z" />
+                            </svg>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</div>
+

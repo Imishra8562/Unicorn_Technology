@@ -1,0 +1,320 @@
+﻿@model Web.Models.SecurityModel
+
+<div class="sidebar-wrapper" data-simplebar="true">
+    <div class="sidebar-header">
+        <div>
+            <img src="~/Areas/Admin/Content/assets/images/favicon.png" class="logo-icon" alt="logo icon"> UNICORN
+        </div>
+
+        <div class="toggle-icon ms-auto">
+            <i class='bx bx-arrow-to-left'></i>
+        </div>
+    </div>
+    @if (Common.CookiesStateManager.Cookies_Logged_User_Role_Id == "2")
+    {
+        <!--navigation-->
+        <ul class="metismenu" id="menu">
+
+            <li>
+                <a href="@Url.Action("AdminDashboard", "Admin")">
+                    <div class="parent-icon">
+                        <i class='bx bx-home-circle'></i>
+                    </div>
+                    <div class="menu-title">Dashboard</div>
+                </a>
+            </li>
+            <li class="menu-label">SECURITY</li>
+            <li>
+                <a href="javascript:;" class="has-arrow">
+                    <div class="parent-icon">
+                        <i class="bx bx-lock-alt"></i>
+                    </div>
+                    <div class="menu-title">Security</div>
+                </a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("AdminUser", "Security")"><i class="bx bx-right-arrow-alt"></i>User</a>
+                    </li>
+
+                </ul>
+            </li>
+
+
+            <li class="menu-label">MASTERS</li>
+
+            <li>
+                <a href="javascript:;" class="has-arrow">
+                    <div class="parent-icon">
+                        <i class='bx bx-add-to-queue'></i>
+                    </div>
+                    <div class="menu-title">Admin</div>
+                </a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Banner", "Admin")"><i class="bx bx-right-arrow-alt"></i>Banner</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("BannerHeadingList", "Admin")"><i class="bx bx-right-arrow-alt"></i>Banner Heading List</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("BlogCategory", "Admin")"><i class="bx bx-right-arrow-alt"></i>Blog Category</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Blog", "Admin")"><i class="bx bx-right-arrow-alt"></i>Blogs</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("BlogFAQ", "Admin")"><i class="bx bx-right-arrow-alt"></i>Blogs Faq</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Product", "Admin")"><i class="bx bx-right-arrow-alt"></i>Product</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Portfolio", "Admin")"><i class="bx bx-right-arrow-alt"></i>Portfolio </a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Gallery", "Admin")"><i class="bx bx-right-arrow-alt"></i>Portfolio Image</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("TutorialVideo", "Admin")"><i class="bx bx-right-arrow-alt"></i>Tutorial Video</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("ClientFeedback", "Admin")"><i class="bx bx-right-arrow-alt"></i>Client Feedback</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Status", "Admin")"><i class="bx bx-right-arrow-alt"></i>Status</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("CustomerComment", "Admin")"><i class="bx bx-right-arrow-alt"></i>Blog Comment</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li>
+                <a href="javascript:;" class="has-arrow">
+                    <div class="parent-icon">
+                        <i class='bx bx-package'></i>
+                    </div>
+                    <div class="menu-title">Product</div>
+                </a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("Products", "Product")"><i class="bx bx-right-arrow-alt"></i>Products</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("ProductsDetails", "Product")"><i class="bx bx-right-arrow-alt"></i>Products Details</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("ListProductDetails", "Product")"><i class="bx bx-right-arrow-alt"></i> List Products Details</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("ProductFeature", "Product")"><i class="bx bx-right-arrow-alt"></i>Product Features</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("ProductOverview", "Product")"><i class="bx bx-right-arrow-alt"></i>Product Overview</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("SoftwareFeatureModule", "Product")"><i class="bx bx-right-arrow-alt"></i>Software Feature Module</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("SoftwareFeatureModuleDetails", "Product")"><i class="bx bx-right-arrow-alt"></i>Software Feature Module Details</a>
+                    </li>
+
+                </ul>
+            </li>
+            <li>
+                <a href="javascript:;" class="has-arrow">
+                    <div class="parent-icon">
+                        <i class='bx bx-package'></i>
+                    </div>
+                    <div class="menu-title">SEO</div>
+                </a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("HomePageSeo", "Seo")"><i class="bx bx-right-arrow-alt"></i>Home Page Seo</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("CompanyProfileSeo", "Seo")"><i class="bx bx-right-arrow-alt"></i>Company Profile Seo</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("FaqSeo", "Seo")"><i class="bx bx-right-arrow-alt"></i> Faq Seo</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("ClientSeo", "Seo")"><i class="bx bx-right-arrow-alt"></i>Client Seo</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("ContactSeo", "Seo")"><i class="bx bx-right-arrow-alt"></i>Contact Seo</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("CompanyProfileSeo", "Seo")"><i class="bx bx-right-arrow-alt"></i>Company Profile Seo</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="menu-label">Blog</li>
+            <li>
+                <a class="has-arrow" href="javascript:;">
+                    <div class="parent-icon">
+                        <i class='bx bxs-receipt'></i>
+                    </div>
+                    <div class="menu-title">Comment</div>
+                </a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("CustomerComment", "Admin")"><i class="bx bx-right-arrow-alt"></i>Customer Comment</a>
+                    </li>
+
+                </ul>
+            </li>
+
+            <li class="menu-label">CUSTOMER</li>
+            <li>
+                <a class="has-arrow" href="javascript:;">
+                    <div class="parent-icon">
+                        <i class='bx bxs-receipt'></i>
+                    </div>
+                    <div class="menu-title">Request Enquiry/Demo</div>
+                </a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("CustomerEnquiry", "Admin")"><i class="bx bx-right-arrow-alt"></i>Customer Enquiry</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("CustomerDemo", "Admin")"><i class="bx bx-right-arrow-alt"></i>Request for Software Demo</a>
+                    </li>
+
+                </ul>
+            </li>
+            <li class="menu-label">LEAD </li>
+            <li>
+                <a class="has-arrow" href="javascript:;">
+                    <div class="parent-icon">
+                        <i class='bx bxs-'></i>
+                    </div>
+                    <div class="menu-title">Follow Up</div>
+                </a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("EnquiryFollowUpList", "Admin")"><i class="bx bx-right-arrow-alt"></i>Enquiry Follow Up</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("DemoFollowUpList", "Admin")"><i class="bx bx-right-arrow-alt"></i>Demo Follow Up</a>
+                    </li>
+
+                </ul>
+            </li>
+            <li class="menu-label">OTHERS</li>
+            <li>
+                <a href="#" target="_blank">
+                    <div class="parent-icon">
+                        <i class="bx bx-folder"></i>
+                    </div>
+                    <div class="menu-title">Documentation</div>
+                </a>
+            </li>
+            <li>
+                <a href="#" target="_blank">
+                    <div class="parent-icon">
+                        <i class="bx bx-support"></i>
+                    </div>
+                    <div class="menu-title">Support</div>
+                </a>
+            </li>
+        </ul>
+        <!--end navigation-->
+    }
+    else if (Common.CookiesStateManager.Cookies_Logged_User_Role_Id == "3")
+    {
+        <ul class="metismenu" id="menu">
+
+
+            <li>
+                <a href="@Url.Action("EmployeeDashboard", "Admin")">
+                    <div class="parent-icon">
+                        <i class='bx bx-home-circle'></i>
+                    </div>
+                    <div class="menu-title">Dashboard</div>
+                </a>
+            </li>
+            <li class="menu-label">Blog</li>
+            <li>
+                <a class="has-arrow" href="javascript:;">
+                    <div class="parent-icon">
+                        <i class='bx bxs-receipt'></i>
+                    </div>
+                    <div class="menu-title">Blogs </div>
+                </a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("BlogCategory", "Admin")"><i class="bx bx-right-arrow-alt"></i>Blog Category</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Blog", "Admin")"><i class="bx bx-right-arrow-alt"></i>Blogs</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("CustomerComment", "Admin")"><i class="bx bx-right-arrow-alt"></i>Blog Comment</a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="menu-label">CUSTOMER</li>
+            <li>
+                <a class="has-arrow" href="javascript:;">
+                    <div class="parent-icon">
+                        <i class='bx bxs-receipt'></i>
+                    </div>
+                    <div class="menu-title">Request Enquiry/Demo</div>
+                </a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("CustomerEnquiry", "Admin")"><i class="bx bx-right-arrow-alt"></i>Customer Enquiry</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("CustomerDemo", "Admin")"><i class="bx bx-right-arrow-alt"></i>Request for Software Demo</a>
+                    </li>
+
+                </ul>
+            </li>
+            <li class="menu-label">LEAD </li>
+            <li>
+                <a class="has-arrow" href="javascript:;">
+                    <div class="parent-icon">
+                        <i class='bx bxs-'></i>
+                    </div>
+                    <div class="menu-title">Follow Up</div>
+                </a>
+                <ul>
+                    <li>
+                        <a href="@Url.Action("EnquiryFollowUpList", "Admin")"><i class="bx bx-right-arrow-alt"></i>Enquiry Follow Up</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("DemoFollowUpList", "Admin")"><i class="bx bx-right-arrow-alt"></i>Demo Follow Up</a>
+                    </li>
+
+                </ul>
+            </li>
+            <li class="menu-label">OTHERS</li>
+            <li>
+                <a href="#" target="_blank">
+                    <div class="parent-icon">
+                        <i class="bx bx-folder"></i>
+                    </div>
+                    <div class="menu-title">Documentation</div>
+                </a>
+            </li>
+            <li>
+                <a href="#" target="_blank">
+                    <div class="parent-icon">
+                        <i class="bx bx-support"></i>
+                    </div>
+                    <div class="menu-title">Support</div>
+                </a>
+            </li>
+        </ul>
+    }
+    else
+    {
+
+    }
+
+</div>
+<!--end sidebar wrapper -->

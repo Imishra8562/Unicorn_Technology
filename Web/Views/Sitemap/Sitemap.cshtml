@@ -1,0 +1,106 @@
+﻿@model List<Web.Models.SitemapNode>
+
+@{
+    ViewBag.Title = "Sitemap";
+}
+
+<style>
+    .bg-success {
+        background: linear-gradient(45deg, #18212e, rgb(16 30 102 / 90%)) !important;
+    }
+
+    .banner-section4 {
+        padding: 2px 0;
+    }
+
+    .list-group {
+        border-radius: 0 0 5px 5px;
+        filter: drop-shadow(2px 4px 6px black);
+    }
+
+    .rounded {
+        border-radius: 5px 5px 0 0 !important;
+    }
+</style>
+
+<div class="inner-banner" style="min-height: 180px;">
+    <div class="container">
+        <div class="row pt-80 d-flex justify-content-center align-items-center text-center">
+            <div class="col-md-12">
+                <h1 class="text-white">Sitemap</h1>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="banner-section4 pb-5">
+    <div class="container py-5">
+        <div class="row text-center mb-4">
+
+            <div class="col-md-4 mb-4">
+                <!-- COMPANY -->
+                <div class="bg-success text-white py-2 rounded">COMPANY</div>
+                <ul class="list-group">
+                    @foreach (var link in Model.Where(x => x.Title == "Company Overview" || x.Title == "Privacy Policy" || x.Title == "Terms Conditions" || x.Title == "Home"))
+                    {
+                        <li class="list-group-item">
+                            <a href="@link.Url">@link.Title</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <!-- FEEDBACK / CLIENTS -->
+                <div class="bg-success text-white py-2 rounded">CLIENTS & FEEDBACK</div>
+                <ul class="list-group">
+                    @foreach (var link in Model.Where(x => x.Title == "Our Clients"))
+                    {
+                        <li class="list-group-item">
+                            <a href="@link.Url">@link.Title</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <!-- CONTACT -->
+                <div class="bg-success text-white py-2 rounded">CONTACT</div>
+                <ul class="list-group">
+                    @foreach (var link in Model.Where(x => x.Title == "Contact Us"))
+                    {
+                        <li class="list-group-item">
+                            <a href="@link.Url">@link.Title</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+
+            <div class="col-md-4 mb-4">
+                <!-- BLOGS -->
+                <div class="bg-success text-white py-2 rounded">BLOGS</div>
+                <ul class="list-group">
+                    @foreach (var link in Model.Where(x => x.Url != null && x.Url.ToLower().Contains("blog")))
+                    {
+                        <li class="list-group-item">
+                            <a href="@link.Url">@link.Title</a>
+                        </li>
+                    }
+                </ul>
+            </div>
+            <div class="col-md-4 mb-4">
+                <!-- PRODUCTS -->
+                <div class="bg-success text-white py-2 rounded">PRODUCTS</div>
+                <ul class="list-group">
+                    @foreach (var link in Model.Where(x => x.Priority == 0.7))
+                    {
+                        <li class="list-group-item">
+                            <a href="@link.Url">@link.Title</a>
+                        </li>
+                    }
+                </ul>
+
+            </div>
+        </div>
+    </div>
+</div>

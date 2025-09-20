@@ -1,0 +1,7 @@
+User-agent: *
+Disallow:
+
+# Allow full access to the site
+
+# Sitemap location
+Sitemap: https://unicorntechnology.co.in//sitemap.xml

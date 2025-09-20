@@ -1,0 +1,106 @@
+﻿@model Web.Models.HomeModel
+<footer>
+    <div class="container-fluid">
+        <div class="row justify-content-center align-items-center">
+            <div class="col-xl-4 order-sm-1 order-2 ">
+                <div class="footer-info ">
+                    <a href="@Url.Action("Home","Home")" class="footer-logo">
+                        <img src="~/Content/assets/images/unicorn-logo-new.png" alt="image" style="width:100px;">
+                    </a>
+                    <span><img src="~/Content/assets/images/icons/title-vector.svg" alt="image"></span>
+                    <p>Since our establishment in 2018, we have worked to enhance SaaS-based software services in the banking and finance sectors.</p>
+                    <ul class="footer-social sibling-two">
+                        <li>
+                            <a href="https://www.youtube.com/channel/UCK4424WV1-JXwRmYikMe5Kw" target="_blank"><i class='bx bxl-youtube'></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.linkedin.com/in/unicorn-technology-485513272/" target="_blank"><i class='bx bxl-linkedin'></i></a>
+                        </li>
+                        <li>
+                            <a href="https://twitter.com/UnicornTechCO" target="_blank"><i class='bx bxl-twitter'></i></a>
+                        </li>
+                        <li>
+                            <a href="https://www.facebook.com/profile.php?id=100091545147627" target="_blank"><i class='bx bxl-facebook'></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-xl-8 pt-90 order-sm-2 order-1">
+                <div class="row mb-70 gy-5">
+                    <div class="col-lg-4 col-md-4 col-sm-6">
+                        <div class="footer-list-area">
+                            <h3 class="footer-list-title">Our Products</h3>
+                            <ul class="footer-list sibling-two">
+                                @*@if (Model.List_Products_Obj != null && Model.List_Products_Obj.Count > 0)
+                                {
+                                    foreach (var items in Model.List_Products_Obj)
+                                    {
+                                        <li><a href="@Url.Action("ProductDetails","Home",new {Page_Link=items.Page_Link })">@items.Products_Name</a></li>
+                                    }
+                                }*@
+                                @foreach (var items in Model.List_Products_Details_Business_Obj)
+                                {
+                                    <li><a href="@Url.Action("ProductDetails","Home", new { Page_Link = items.Page_Link })">@items.Products_Name</a></li>
+                                }
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 col-md-5 col-sm-6">
+                        <div class="footer-list-area">
+                            <h3 class="footer-list-title">Office Address</h3>
+                            <ul class="footer-address-list sibling-two">
+                                <li>
+                                    <div class="icon">
+                                        <i class="bi bi-phone"></i>
+                                    </div>
+                                    <div class="address">
+                                        <a href="tel:+91 8370897880">+91 8370897880</a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon">
+                                        <i class="bi bi-envelope"></i>
+                                    </div>
+                                    <div class="address">
+                                        <a href="mailto:info@unicorntechnology.co.in">info@unicorntechnology.co.in</a>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon">
+                                        <i class="bi bi-geo-alt"></i>
+                                    </div>
+                                    <div class="address">
+
+                                        <a href="https://goo.gl/maps/3p4urZqgUt5krFJA8" target="_blank"> Millennium City, IT Park, Kolkata, 700091</a>
+                                    </div>
+                                </li>
+                            </ul>
+                            <a class="eg-btn btn--lg btn--primary-four style-one" data-bs-toggle="modal" href="#exampleModalToggle0" role="button">Our Location</a>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 col-sm-6">
+                        <div class="footer-list-area">
+                            <h3 class="footer-list-title">More Info</h3>
+                            <ul class="footer-list sibling-two">
+                                <li><a href="@Url.Action("Contact","Home")">Contact Us</a></li>
+                                <li><a href="@Url.Action("Blogs","Home")">Blogs</a></li>
+                                @*<li><a href="@Url.Action("FAQs","Home")">FAQ's</a></li>*@
+                                <li><a href="@Url.Action("PrivacyPolicy","Home")">Privacy & Policy</a></li>
+                                <li><a href="@Url.Action("TermsConditions","Home")">Terms & Conditions</a></li>
+                                @*<li><a href="@Url.Action("Login","Security",new { area = "Admin" })">Admin Login</a></li>*@
+                                <li>
+                                    <a href="@Url.Action("Sitemap","Sitemap")" target="_blank">Sitemap</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row copyright-area">
+            <div class="col-lg-12 text-center">
+                <p>©copyright @DateTime.Now.Year <strong style="color: #4d90fe;">Unicorn Technology</strong> | All Right Reserved.</p>
+            </div>
+        </div>
+    </div>
+</footer>

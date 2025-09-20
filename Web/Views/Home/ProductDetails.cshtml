@@ -1,0 +1,441 @@
+﻿@model Web.Models.HomeModel
+@{
+    ViewBag.Title = "ProductDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    int i = 0;
+}
+<head>
+    <title>@Model.Products_Details_Business_Obj.Page_Title</title>
+    <meta name="keyword" content="@Model.Products_Details_Business_Obj.Seo_Keyword" />
+    <meta name="description" content="@Model.Products_Details_Business_Obj.Seo_Description" />
+    <meta name=news_keywords content="@Model.Products_Details_Business_Obj.Seo_Keyword">
+    <meta name=standout content="@Model.Products_Details_Business_Obj.Seo_Description">
+    <meta property="og:url" content="https://unicorntechnology.co.in/Home/ProductsDetails" />
+    <meta property=og:site_name content="UNICORN TECHNOLOGY">
+    <meta property=og:see_also content=https://unicorntechnology.co.in />
+    <meta property=og:see_also content=https://unicorntechnology.co.in/Home/Contact>
+    <meta property="og:image" content="https://unicorntechnology.co.in/@Model.Products_Details_Business_Obj.Og_Images.Replace("~/", "")" />
+    <meta property=og:image:url content="https://unicorntechnology.co.in/@Model.Products_Details_Business_Obj.Og_Images.Replace("~/",  "" )" />
+    <meta property="og:image:secure_url" content="https://unicorntechnology.co.in/@Model.Products_Details_Business_Obj.Og_Images.Replace(" ~ /", "" )" />
+    <meta property="og:title" content="@Model.Products_Details_Business_Obj.Og_Title" />
+    <meta property="og:description" content="@Model.Products_Details_Business_Obj.Og_Description" />
+    <meta property="og:image:alt" content="@Model.Products_Details_Business_Obj.Alt_Og_Images" />
+    <meta property=og:image:type content=image/jpeg>
+    <meta property=og:image:width content=1200>
+    <meta property=og:image:height content=630>
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://unicorntechnology.co.in/" />
+    <meta property="twitter:title" content="@Model.Products_Details_Business_Obj.Page_Title">
+    <meta property="twitter:description" content="@Model.Products_Details_Business_Obj.Seo_Description">
+    <meta property="twitter:image" content="https://unicorntechnology.co.in/@Model.Products_Details_Business_Obj.Og_Images.Replace(" ~ /", "" )">
+    <meta name=twitter:image:width content=1200>
+    <meta name=twitter:image:height content=630>
+    <link rel="canonical" href="https://unicorntechnology.co.in/Home/ProductsDetails">
+</head>
+<div class="banner-four-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="banner-four-content">
+                    <span>@Model.Products_Details_Business_Obj.Products_Name</span>
+                    <h1>@Model.Products_Details_Business_Obj.Product_Heading </h1>
+                    <p>@Model.Products_Details_Business_Obj.Product_Description</p>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="banner-four-image">
+                    <img src="@Url.Content(Model.Products_Details_Business_Obj.Banner_Images_1)" alt="@Model.Products_Details_Business_Obj.Alt_Banner_Images" />
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="port-detials-section case-study-section pb-20" id="Cooperative">
+    <div class="container">
+        <div class="row gy-4 align-items-end mb-60">
+            <div class="col-lg-7">
+                <div class="benefit-block">
+                    <h2><span>@Model.Products_Details_Business_Obj.Products_Name </span>SOFTWARE</h2>
+                    <span><img src="~/Content/assets/images/icons/arro-long.svg" /></span>
+                    <p>@Html.Raw(Model.Products_Details_Business_Obj.About_Product_1)</p>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                @if (Model.Products_Details_Business_Obj.About_Product_Images_1 != null)
+                {
+                    <div class="benefit-block">
+                        <img src="@Url.Content(Model.Products_Details_Business_Obj.About_Product_Images_1)" alt="@Model.Products_Details_Business_Obj.Alt_About_Product_Images_1" />
+                    </div>}
+                else { }
+            </div>
+            <div class="col-lg-5">
+                @if (Model.Products_Details_Business_Obj.About_Product_Images_2 != null)
+                {
+                    <div class="benefit-block">
+                        <img src="@Url.Content(@Model.Products_Details_Business_Obj.About_Product_Images_2)" alt="@Model.Products_Details_Business_Obj.Alt_About_Product_Images_2" />
+                    </div>
+                }
+                else { }
+            </div>
+            <div class="col-lg-7">
+                <div class="benefit-block">
+                    <p>@Html.Raw(@Model.Products_Details_Business_Obj.About_Product_2)</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="servcie-section-four  pb-120">
+    <div class="container">
+        <div class="row justify-content-center mb-50">
+            <div class="col-lg-10">
+                <div class="section-title-four sibling-three text-center">
+                    <span>Overview</span>
+                    <h2>@Model.Products_Details_Business_Obj.Overview_Heading</h2>.
+                    <p>@Model.Products_Details_Business_Obj.Overview_Description</p>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center gy-4">
+            @foreach (var items in Model.List_Product_Overview_Business_Obj.Where(z => z.FK_Products_Id == Model.Products_Details_Business_Obj.Products_Details_Id))
+            {
+                <div class="boxes col-xl-4 col-lg-4 col-md-6 col-sm-6">
+                    <div class="service-four-single">
+                        <div class="service-four-header">
+                            <div class="service-four-icon">
+                                <img src="@Url.Content(items.Product_Overview_Logo)" alt="">
+                            </div>
+                            <span></span>
+                            <div class="serial-number">@items.Product_Overview_Id</div>
+                        </div>
+                        <h4 class="service-four-title">
+                            <a href="javascript:void(0)" data-cursor="View Details">
+                                Dashboard & Reports
+                            </a>
+                        </h4>
+                        <p>@items.Product_Overview_Description</p>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="port-detials-section case-study-section pb-20">
+    <div class="container" style="background: whitesmoke; box-shadow: 4px 3px 20px; border-radius: 10px;">
+        <div class="row gy-4 align-items-center mb-60">
+            <div class="col-lg-6">
+                <div class="benefit-block">
+                    <img src="~/Content/assets/images/Software_Image/book-your-free-demo.webp" alt="Unicorn Technology Book your Demo" />
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="benefit-block text-center">
+                    <h2>Book Your free Demo</h2>
+                    <p>@Model.Products_Details_Business_Obj.Demo_Description</p>
+                    <a class="eg-btn btn--md btn--primary-four" href="@Url.Action("Contact","Home")" style="color:white">Request a Demo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container">
+    <div class="row gy-4 align-items-end mb-60">
+        <div class="col-lg-12">
+            <div class="benefit-block mt--50px">
+                <h3>@Model.Products_Details_Business_Obj.Overview_Heading</h3>
+                <span><img src="~/Content/assets/images/icons/arro-long.svg" /></span>
+                <p>We are really sincere and prompt in our commitment to the cause. A wide range of small and major financial associations can benefit from Unicorn Technologies.</p>
+                <div class="row pt-3">
+                    <div class="col-lg-6">
+                        @Html.Raw(@Model.Products_Details_Business_Obj.Feature_Description_1)
+                    </div>
+                    @if (Model.Products_Details_Business_Obj.Feature_Images_1 != null)
+                    {
+                        <div class="col-lg-6">
+                            <img src="@Url.Content(Model.Products_Details_Business_Obj.Feature_Images_1)" alt="@Model.Products_Details_Business_Obj.Alt_Feature_Images_1" />
+                        </div>
+                    }
+                    else { }
+                    @if (Model.Products_Details_Business_Obj.Feature_Images_2 != null)
+                    {
+                        <div class="col-lg-6">
+                            <img src="@Url.Content(Model.Products_Details_Business_Obj.Feature_Images_2)" alt="@Model.Products_Details_Business_Obj.Alt_Feature_Images_2" />
+                        </div>}
+                    else { }
+                    <div class="col-lg-6">
+                        @Html.Raw(@Model.Products_Details_Business_Obj.Feature_Description_2)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="faq-section pb-120">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="section-title-four text-center mb-50">
+                    <span class="linear-text-two">@Model.Products_Details_Business_Obj.Feature_Module_Heading</span>
+                    <h2>@Html.Raw(@Model.Products_Details_Business_Obj.Feature_Module_Description)</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center">
+            @foreach (var items in Model.List_Software_Feature_Module_Business_Obj)
+            {
+                <div class="col-lg-4">
+                    <div class="faq-wrap faq-style-two" data-wow-duration="1.5s" data-wow-delay=".2s">
+                        <div class="faq-item">
+                            <h5 id="headin_@items.Software_Feature_Module_Id" class="accordion-button" data-bs-toggle="collapse" data-bs-target="#mai_@items.Software_Feature_Module_Id" aria-controls="main_@items.Software_Feature_Module_Id">
+                                <img src="@Url.Content(items.Software_Feature_Module_Icon)" alt="" /> &nbsp; @items.Software_Feature_Module_Heading
+                            </h5>
+                            <div id="mai_@items.Software_Feature_Module_Id" class="accordion-collapse collapse" aria-labelledby="headin_@items.Software_Feature_Module_Id">
+                                <div class="faq-body">
+                                    @foreach (var item_1 in Model.List_Software_Feature_Module_Details_Business_Obj.Where(z => z.FK_Software_Feature_Module_Id == items.Software_Feature_Module_Id))
+                                    {
+                                        @Html.Raw(@item_1.Feature_Name)
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<div class="pricing-section pb-120">
+    <div class="container">
+        <div class="row justify-content-center mb-50">
+            <div class="col-lg-10">
+                <div class="section-title-four sibling-three text-center">
+                    <span>Services Here</span>
+                    <h2>Pricing</h2>.
+                </div>
+            </div>
+        </div>
+        <div class="row align-items-center justify-content-center gy-5">
+            <div class="col-lg-2 col-md-6 order-lg-1 order-2">
+                <div class="pricing-single">
+                    <div class="price-area" style="background-image: url('../Content/assets/images/bg/price-bg1.svg');">
+                        <h2>3000</h2>
+                        <span>/ Rs</span>
+                    </div>
+                    <div class="pricing-title">
+                        <h3>Monthly</h3>
+                    </div>
+                    <ul>
+                        <li><i class="bi bi-patch-check"></i>Email Service</li>
+                        <li><i class="bi bi-patch-check"></i>Payment Gateway Integration (Free)</li>
+                        <li><i class="bi bi-patch-check"></i>24/7 Support Team</li>
+                        <li><i class="bi bi-patch-check"></i>And many More...</li>
+                    </ul>
+                    <div class="explore-button text-center">
+                        <a href="@Url.Action("Contact","Home")" class="eg-btn btn--primary-five btn--sm text-white btn--capsule">Purchase Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 order-lg-3 order-3">
+                <div class="pricing-single">
+                    <div class="price-area" style="background-image: url('../Content/assets/images/bg/price-bg1.svg');">
+                        <h2>12000</h2>
+                        <span>/ Rs</span>
+                    </div>
+                    <div class="pricing-title">
+                        <h3>Half Yearly</h3>
+                    </div>
+                    <ul>
+                        <li><i class="bi bi-patch-check"></i>Email Service</li>
+                        <li><i class="bi bi-patch-check"></i>Payment Gateway Integration (Free)</li>
+                        <li><i class="bi bi-patch-check"></i>24/7 Support Team</li>
+                        <li><i class="bi bi-patch-check"></i>And many More...</li>
+                    </ul>
+                    <div class="explore-button">
+                        <a href="@Url.Action("Contact","Home")" class="eg-btn btn--primary-five btn--sm text-white btn--capsule">Purchase Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 order-lg-3 order-3">
+                <div class="pricing-single">
+                    <div class="price-area" style="background-image: url('../Content/assets/images/bg/price-bg1.svg');">
+                        <h2>25000</h2>
+                        <span>/ Rs</span>
+                    </div>
+                    <div class="pricing-title">
+                        <h3>Yearly</h3>
+                    </div>
+                    <ul>
+                        <li><i class="bi bi-patch-check"></i>Email Service</li>
+                        <li><i class="bi bi-patch-check"></i>Payment Gateway Integration (Free)</li>
+                        <li><i class="bi bi-patch-check"></i>24/7 Support Team</li>
+                        <li><i class="bi bi-patch-check"></i>And many More...</li>
+                    </ul>
+                    <div class="explore-button">
+                        <a href="@Url.Action("Contact","Home")" class="eg-btn btn--primary-five btn--sm text-white btn--capsule">Purchase Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6 order-lg-3 order-3">
+                <div class="pricing-single">
+                    <div class="price-area" style="background-image: url('../Content/assets/images/bg/price-bg2.svg');">
+                        <h2>35000</h2>
+                        <span>/ Rs</span>
+                    </div>
+                    <div class="pricing-title">
+                        <h3>One Time</h3>
+                    </div>
+                    <ul>
+                        <li><i class="bi bi-patch-check"></i>Email Service</li>
+                        <li><i class="bi bi-patch-check"></i>Payment Gateway Integration (Free)</li>
+                        <li><i class="bi bi-patch-check"></i>24/7 Support Team</li>
+                        <li><i class="bi bi-patch-check"></i>And many More...</li>
+                    </ul>
+                    <div class="explore-button">
+                        <a href="@Url.Action("Contact","Home")" class="eg-btn btn--primary-five btn--sm text-white btn--capsule">Purchase Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 order-lg-4 order-4">
+                <div class="pricing-single style-two">
+                    <div class="tag-area">
+                        <span class="left"></span>
+                        <div class="tag">
+                            <span>Custom</span>
+                        </div>
+                        <span class="right"></span>
+                    </div>
+                    <div class="pricing-title pt-2">
+                        <h3 class="pt-2">Addon Features</h3>
+                    </div>
+                    <ul>
+                        <li><i class="bi bi-patch-check"></i>SMS Service (10 K message) = &#8377; 2300</li>
+                        <li><i class="bi bi-patch-check"></i>Prepaid Card Service = &#8377; 20000</li>
+                        <li><i class="bi bi-patch-check"></i>Credit card Agency = &#8377; 25000</li>
+                        <li><i class="bi bi-patch-check"></i>Internet Banking Facility to check balance = &#8377; 15000</li>
+                        <li><i class="bi bi-patch-check"></i>Android Mobile App = &#8377; 35000 </li>
+                        <li><i class="bi bi-patch-check"></i>New Website = &#8377; 15000</li>
+                        <li><i class="bi bi-patch-check"></i>Any other customization as per your need = &#8377; 5000(min.)</li>
+                    </ul>
+                    <div class="explore-button">
+                        <a href="@Url.Action("Contact","Home")" class="eg-btn btn--primary-five btn--md text-white btn--capsule">Purchase Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="contact-section-one padding-right mobile-padding">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-xl-6 col-lg-6">
+                <div class="contact-image">
+                    <img style="border-radius:0.5rem" src="~/Content/assets/images/Software_Image/contact-US.jpeg.webp" alt="Unicorn Technology Contact Us">
+                    <div class="contact-social">
+                        <img src="~/Content/assets/images/bg/contact-social.png" alt="Unicorn Technology Contact Us">
+                    </div>
+                </div>
+            </div>
+            <div class="col-xl-6 col-lg-6  pb-90">
+                <div class="section-title-two mb-60">
+                    <h2><span>Contact</span> Us Now</h2>
+                    <p>
+                        Hello, let's have a meaningful conversation now that we've spent some time together.
+                        Just fill out the form below, and a representative from <strong>Unicorn Technology</strong> will get in touch.
+                    </p>
+                </div>
+
+                @using (Html.BeginForm("SaveCustomerEnquiry", "Customer", FormMethod.Post, new  { @class = "form-style-one sibling-five",  @onsubmit = "return ValidateRecaptchaV3(event)"}))
+                {
+                    <div class="row g-3">
+                        <!-- Use consistent spacing between fields -->
+                        <!-- Full Name -->
+                        <div class="col-lg-12">
+                            <div class="form-inner">
+                                <div class="input-icon">
+                                    <i class='bx bx-user-circle'></i>
+                                </div>
+                                @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Name, new { @id = "name", @type = "text", @placeholder = "Full Name", @required = "required" })
+                            </div>
+                        </div>
+
+                        <!-- Mobile Number -->
+                        <div class="col-lg-6">
+                            <div class="form-inner">
+                                <div class="input-icon">
+                                    <i class='bx bx-phone'></i>
+                                </div>
+                                @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Mobile_No, new { @id = "phone", @type = "text", @placeholder = "Mobile No", @maxlength = "15", @onkeypress = "return isNumber(event,this)", @required = "required" })
+                            </div>
+                        </div>
+
+                        <!-- Product Name (Read-only) -->
+                        <div class="col-lg-6">
+                            <div class="form-inner" style="padding:8px">
+                                <div class="input-icon">
+                                    <i class='bx bx-box'></i>
+                                </div>
+                                @Html.TextBox("ProductName", Model?.Products_Details_Business_Obj?.Products_Name ?? "", new { @class = "form-control", @type = "text", @readonly = "readonly", @required = "required", @placeholder = "Product Name" })
+                            </div>
+                        </div>
+                        <!--  Hidden field for FK_Product_Id -->
+                        @Html.HiddenFor(m => m.CustomerEnquiry_Obj.FK_Product_Id, new  { @Value = Model.Products_Details_Business_Obj.FK_Products_Id })
+                        <!-- Email -->
+                        <div class="col-lg-12">
+                            <div class="form-inner">
+                                <div class="input-icon">
+                                    <i class='bx bx-envelope'></i>
+                                </div>
+                                @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Email, new { @id = "email", @type = "email", @placeholder = "Email Id", @required = "required" })
+                            </div>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="col-12">
+                            <div class="form-inner">
+                                <div class="input-icon">
+                                    <i class='bx bx-message'></i>
+                                </div>
+                                @Html.TextAreaFor(m => m.CustomerEnquiry_Obj.Message, new { @id = "message", @type = "text", @placeholder = "What software do you find appealing?" })
+                            </div>
+                        </div>
+
+                        <!-- reCAPTCHA Token -->
+                        <input type="hidden" id="captchaToken" name="captchaToken" />
+
+                        <!-- Submit Button -->
+                        <div class="col-lg-4 mt-3">
+                            <button type="submit" class="eg-btn btn--primary-three btn--lg w-100" style="border-radius: 1rem;">
+                                Send
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>
+<script src="https://kit.fontawesome.com/b0ae25f90c.js" crossorigin="anonymous"></script>
+<script src="https://www.google.com/recaptcha/api.js?render=6LfasmwrAAAAAKrLVuC1oneYdNELyytc2sbCVbLD"></script>
+<script>
+    function getRecaptchaToken(actionName, callback) {
+        grecaptcha.ready(function () {
+            grecaptcha.execute('6LfasmwrAAAAAKrLVuC1oneYdNELyytc2sbCVbLD', { action: actionName })
+                .then(function (token) {
+                    console.log("reCAPTCHA token:", token);
+                    document.getElementById("captchaToken").value = token;
+                    if (callback) callback(token);
+                });
+        });
+    }
+
+    function ValidCaptcha3(event) {
+        event.preventDefault();
+        getRecaptchaToken("customer_enquiry", function () {
+            event.target.submit();
+            return false;
+</script>
+
+
+
+

@@ -1,0 +1,146 @@
+﻿@model Web.Models.HomeModel
+
+<style>
+    .offer-slider {
+        overflow: hidden;
+        white-space: nowrap;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-weight: normal;
+        color: #333;
+        font-size: 15px;
+    }
+
+    .offer-fixed {
+        flex-shrink: 0;
+        padding-right: 2rem;
+    }
+
+    .offer-slider span {
+        display: inline-block;
+        padding-left: 100%;
+        animation: slideText 15s linear infinite;
+    }
+
+    @@keyframes slideText {
+        0% { transform: translateX(0%); }
+        100% { transform: translateX(-100%); }
+    }
+</style>
+
+<!-- Mobile Search -->
+<div class="mobile-search">
+    <div class="container">
+        <div class="row d-flex justify-content-center gy-4">
+            <div class="col-md-10">
+                <label>Get Start What are you looking for?</label>
+                <input type="text" placeholder="Search Products, Category, Services">
+            </div>
+            <div class="col-2 d-flex justify-content-end align-items-end gap-2">
+                <div class="search-cross-btn">
+                    <i class='bi bi-search'></i>
+                </div>
+                <div class="search-cross-btn">
+                    <i class="bi bi-x-lg"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Topbar Offer Section -->
+<div class="topbar-five">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-5 topbar-five-left">
+                <div class="offer-slider">
+                    <div class="offer-fixed"></div>
+                    <span>Ongoing special offer on our products | Explore Our Solutions | Free Demo Available | Contact Us: +91 8370897880</span>
+                </div>
+            </div>
+            <div class="col-lg-7 topbar-five-right">
+                <ul class="topbar-address-list">
+                    <li><i class="bi bi-telephone"></i> <a href="tel:+91 8370897880">+91 8370897880</a></li>
+                    <li><i class="bi bi-geo-alt"></i><a href="https://goo.gl/maps/3p4urZqgUt5krFJA8" target="_blank">Millennium City IT Park, Kolkata, West Bengal, 700091, India</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Header -->
+<header class="header-area style-3 pl-110 pr-110">
+    <div class="container-fluid d-flex justify-content-between align-items-center px-0">
+        <div class="header-logo">
+            <a href="@Url.Action("Home","Home")"><img alt="image" class="img-fluid" src="~/Content/assets/images/unicorn-logo-new.png" style="width:80px;"></a>
+        </div>
+        <div class="main-nav">
+            <div class="mobile-logo-area d-lg-none d-flex justify-content-between align-items-center">
+                <div class="mobile-logo-wrap">
+                    <a href="@Url.Action("Home","Home")"><img alt="image" class="img-fluid" src="~/Content/assets/images/unicorn-logo-new.png"></a>
+                </div>
+                <div class="menu-close-btn">
+                    <i class="bi bi-x-lg text-dark"></i>
+                </div>
+            </div>
+            <ul class="menu-list">
+                <li><a href="@Url.Action("Home","Home")">Home</a></li>
+                <li class="menu-item-has-children">
+                    <a href="javascript:void(0)" class="drop-down">About Us</a><i class='bi bi-chevron-down dropdown-icon'></i>
+                    <ul class="sub-menu">
+                        <li><a href="@Url.RouteUrl("CompanyProfile")">Company Profile</a></li>
+                        <li><a href="@Url.RouteUrl("OurClient")">Our Client</a></li>
+                    </ul>
+                </li>
+                <li class="menu-item-has-children">
+                    <a href="javascript:void(0)">Products</a>
+                    <i class='bi bi-chevron-down dropdown-icon'></i>
+                    <ul class="sub-menu">
+                        @foreach (var items in Model.List_Products_Details_Business_Obj)
+                        {
+                            <li><a href="@Url.Action("ProductDetails","Home", new { Page_Link = items.Page_Link })">@items.Products_Name</a></li>
+                        }
+                    </ul>
+                </li>
+                <li><a href="@Url.RouteUrl("Blogs")">Blogs</a></li>
+                <li><a href="@Url.RouteUrl("Contact")">Contact Us</a></li>
+            </ul>
+
+            <!-- Mobile Footer -->
+            <div class="phone-call sibling2 d-flex justify-content-start align-items-center flex-row d-lg-none d-block mt-5">
+                <div class="header-email">
+                    <div class="icon">
+                        <i class="bi bi-envelope"></i>
+                    </div>
+                    <div class="email">
+                        <span>Email Now</span>
+                        <h6 class="linear-text-two"><a href="mailto:info@unicorntechnology.co.in">info@unicorntechnology.co.in</a></h6>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Header Right -->
+        <div class="nav-right header-five-right d-flex justify-content-end align-items-center gap-sm-5 gap-4">
+            <div class="header-icons">
+                <a class="eg-btn btn--md btn--primary-four" style="border-radius:0.75rem; color:white;" data-bs-toggle="modal" data-bs-target="#exampleModalToggle1">
+                    Request a Demo
+                </a>
+            </div>
+            <div class="header-email d-xxl-flex d-none">
+                <div class="icon">
+                    <i class="bi bi-envelope"></i>
+                </div>
+                <div class="email">
+                    <span>Email Now</span>
+                    <p class="linear-text-two"><a href="mailto:info@unicorntechnology.co.in">info@unicorntechnology.co.in</a></p>
+                </div>
+            </div>
+            <div class="mobile-menu-btn d-lg-none d-block">
+                <i class="bi bi-list text-dark"></i>
+            </div>
+        </div>
+    </div>
+</header>

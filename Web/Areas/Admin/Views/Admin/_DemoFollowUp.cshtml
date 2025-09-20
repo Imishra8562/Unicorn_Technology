@@ -1,0 +1,82 @@
+﻿@model Web.Models.AdminModel
+
+    <div class="modal-body text-white">
+        <div class="row">
+            <div class="col-xl-12 mx-auto">
+                <h6 class="text-uppercase"> Customer Demo Follow Up</h6>
+                <hr />
+                <div class="card">
+                    <div class="card-body">
+                        <div class="">
+                            @using (Html.BeginForm("SaveDemoFollowUp", "Admin", FormMethod.Post, new { @Class = "row g-3 needs-validation", @novalidate = "true", @enctype = "multipart/form-data" }))
+                            {
+                                <div class="col-md-4 position-relative">
+                                    <label for="CustomerDemo_Obj_Customer_Demo_No" class="form-label">Customer Demo No </label>
+                                    @Html.TextBoxFor(m => m.CustomerDemo_Obj.Customer_Demo_No, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                                </div>
+
+                                <div class="col-md-4 position-relative">
+                                    <label for="CustomerDemo_Obj_Customer_Name" class="form-label">Customer Name </label>
+                                    @Html.TextBoxFor(m => m.CustomerDemo_Obj.Customer_Name, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                                </div>
+
+                                <div class="col-md-4 position-relative">
+                                    <label for="CustomerDemo_Obj_Customer_Email" class="form-label">Customer Email </label>
+                                    @Html.TextBoxFor(m => m.CustomerDemo_Obj.Customer_Email, new { @class = "form-control", @type = "email", @readonly = "readonly" })
+                                </div>
+
+                                <div class="col-md-4 position-relative">
+                                    <label for="CustomerDemo_Obj_Customer_Mobile_No" class="form-label">Customer Mobile No </label>
+                                    @Html.TextBoxFor(m => m.CustomerDemo_Obj.Customer_Mobile_No, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                                </div>
+
+                                <div class="col-md-4 position-relative">
+                                    <label for="CustomerDemo_Obj_FK_Product_Id" class="form-label">Product Id </label>
+                                    @Html.TextBoxFor(m => m.CustomerDemo_Obj.FK_Product_Id, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                                </div>
+
+                                <div class="col-md-4 position-relative">
+                                    <label for="CustomerDemo_Obj_Demo_Date" class="form-label">Demo Date </label>
+                                    @Html.TextBoxFor(m => m.CustomerDemo_Obj.Demo_Date, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                                </div>
+
+                                <div class="col-md-12 position-relative">
+                                    <label for="CustomerDemo_Obj_Message" class="form-label">Customer Message </label>
+                                    @Html.TextAreaFor(m => m.CustomerDemo_Obj.Message, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                                </div>
+
+                                <div class="col-md-12 position-relative">
+                                    <label for="DemoFollowUp_Obj_Demo_Follow_Up_By" class="form-label">Follow Up By </label>
+                                    @Html.TextBoxFor(m => m.DemoFollowUp_Obj.Demo_Follow_Up_By, new { @class = "form-control", @type = "text", @placeholder = "Name", @required = "required" })
+                                    <div class="valid-tooltip">Looks good!</div>
+                                    <div class="invalid-tooltip">Please enter Name.</div>
+                                </div>
+
+                                <div class="col-md-12 position-relative">
+                                    <label for="DemoFollowUp_Obj_Description" class="form-label">Customer Response </label>
+                                    @Html.TextAreaFor(m => m.DemoFollowUp_Obj.Description, new { @class = "form-control", @type = "text", @placeholder = "Customer Response", @required = "required" })
+                                    <div class="valid-tooltip">Looks good!</div>
+                                    <div class="invalid-tooltip">Please enter Customer Response.</div>
+                                </div>
+                                <div class="col-md-3 position-relative">
+                                    <label for="CustomerDemo_Obj_Is_Final_Submit" class="form-label">Enquiry Close </label>
+                                    @Html.DropDownListFor(m => m.CustomerDemo_Obj.Is_Final_Submit, new List<SelectListItem> { new SelectListItem { Text = "Yes", Value = "true" }, new SelectListItem { Text = "No", Value = "false" } }, "-- Is Enquiry Close --", new { @class = "form-control" })
+                                    <div class="valid-tooltip">Looks good!</div>
+                                    <div class="invalid-tooltip">Please submit enquiry close or not.</div>
+                                </div>
+                                @Html.HiddenFor(x => x.CustomerDemo_Obj.Customer_Demo_Id)
+                                @Html.HiddenFor(x => x.DemoFollowUp_Obj.FK_Customer_Demo_Id, new { @Value = Model.CustomerDemo_Obj.Customer_Demo_Id })
+
+                                <div class="col-12">
+                                    <button class="btn btn-danger " type="submit">Submit form</button>
+                                </div>
+                            }
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+

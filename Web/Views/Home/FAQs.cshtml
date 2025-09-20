@@ -1,0 +1,195 @@
+﻿@model Web.Models.HomeModel
+@{
+    ViewBag.Title = "FAQs";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<head>
+    <title>@Model.Faq_Seo_Obj.Page_Title</title>
+    <meta name="keyword" content="@Model.Faq_Seo_Obj.Keyword" />
+    <meta name="description" content="@Model.Faq_Seo_Obj.Description" />
+    <meta name=news_keywords content="@Model.Faq_Seo_Obj.Keyword">
+    <meta name=standout content="@Model.Faq_Seo_Obj.Description">
+    <meta property="og:url" content="https://unicorntechnology.co.in/Home/FAQs" />
+    <meta property=og:site_name content="UNICORN TECHNOLOGY">
+    <meta property=og:see_also content=https://unicorntechnology.co.in/Home/FAQs />
+    <meta property=og:see_also content=https://unicorntechnology.co.in/Home/Contact>
+    <meta property="og:image" content="https://unicorntechnology.co.in/@Model.Faq_Seo_Obj.Og_Image.Replace("~/", "")" />
+    <meta property=og:image:url content="https://unicorntechnology.co.in/@Model.Faq_Seo_Obj.Og_Image.Replace("~/",  "" )" />
+    <meta property="og:image:secure_url" content="https://unicorntechnology.co.in/@Model.Faq_Seo_Obj.Og_Image.Replace(" ~ /", "" )" />
+    <meta property="og:title" content="@Model.Faq_Seo_Obj.Og_Title" />
+    <meta property="og:description" content="@Model.Faq_Seo_Obj.Og_Description" />
+    <meta property="og:image:alt" content="@Model.Faq_Seo_Obj.Alt_Og_Image" />
+    <meta property=og:image:type content=image/jpeg>
+    <meta property=og:image:width content=1200>
+    <meta property=og:image:height content=630>
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://unicorntechnology.co.in/Home/FAQs" />
+    <meta property="twitter:title" content="@Model.Faq_Seo_Obj.Page_Title">
+    <meta property="twitter:description" content="@Model.Faq_Seo_Obj.Description">
+    <meta property="twitter:image" content="https://unicorntechnology.co.in/@Model.Faq_Seo_Obj.Og_Image.Replace(" ~ /", "" )">
+    <meta name=twitter:image:width content=1200>
+    <meta name=twitter:image:height content=630>
+    <link rel="canonical" href="https://unicorntechnology.co.in/Home/FAQs">
+</head>
+<div class="inner-banner">
+    <a href="#faq" class="down-arrow">
+        <img src="~/Content/assets/images/icons/down-arrow.svg" alt="image">
+    </a>
+    <div class="bread-shape-left">
+        <img src="~/Content/assets/images/bg/bread-shape-1.svg" alt="bread-shape">
+    </div>
+    <div class="bread-shape-right">
+        <img src="~/Content/assets/images/bg/bread-shape-2.svg" alt="bread-shape">
+    </div>
+    <div class="container">
+        <div class="row d-flex justify-content-center align-items-center text-center">
+            <div class="col-md-6">
+                <h1 class="inner-banner-title wow fadeInLeft" data-wow-duration="1.5s" data-wow-delay=".2s">FAQ</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb gap-3">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Home","Home")">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">FAQ</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="faq-section pt-120 pb-120" id="faq">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-7">
+                <div class="faq-wrap faq-style-two" data-wow-duration="1.5s" data-wow-delay=".2s">
+                    <div class="faq-item">
+                        <h5 id="heading10" class="accordion-button" data-bs-toggle="collapse" data-bs-target="#collapse10" aria-controls="collapse10">
+                            What are the advantages of software using unicorn technology?
+                        </h5>
+                        <div id="collapse10" class="accordion-collapse collapse show" aria-labelledby="heading10">
+                            <div class="faq-body">
+                                With a couple of years of financial and banking operations knowledge, Unicorn Technologies has been built from the ground up. The process of unicorn technology incorporates legislative compliance.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h5 id="heading11" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse11" aria-controls="collapse11">
+                            What extra modules is Unicorn Technology Software offering?
+                        </h5>
+                        <div id="collapse11" class="accordion-collapse collapse" aria-labelledby="heading11">
+                            <div class="faq-body">
+                                To learn about the many modules that unicorn technology offers, contact us or request a demo.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h5 id="heading12" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse12" aria-controls="collapse12">
+                            How can I access and utilise the microfinance software from Unicorn Technology?
+                        </h5>
+                        <div id="collapse12" class="accordion-collapse collapse" aria-labelledby="heading12">
+                            <div class="faq-body">
+                                You can call us at <a href="tel:+91 8370897880">+91 8370897880</a> to obtain Unicorn Technology's microfinance software for a business. To select the finest microfinance software for your business, we'll need to know a few fundamental facts. You'll be able to utilise software once we're done with our procedure.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h5 id="heading13" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse13" aria-controls="collapse13">
+                            What tools do you need to use to implement and assist your clients?
+                        </h5>
+                        <div id="collapse13" class="accordion-collapse collapse" aria-labelledby="heading13">
+                            <div class="faq-body">
+                                To stay in touch with our clients and assist them when necessary, we employ support technologies including email, telephone, Anydesk, Google Meet, and Whatsapp.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h5 id="heading14" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse14" aria-controls="collapse14">
+                            What is Nidhi Banking Software?
+                        </h5>
+                        <div id="collapse14" class="accordion-collapse collapse" aria-labelledby="heading14">
+                            <div class="faq-body">
+                                A nidhi software is one that is recognised under section 406 of the Companies Act of 2013 and is a part of the non-banking Indian financial industry. Their primary activity is the lending and borrowing of funds among its members.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h5 id="heading15" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse15" aria-controls="collapse15">
+                            What categories of users and business structures does Cooperative Society Software support?
+                        </h5>
+                        <div id="collapse15" class="accordion-collapse collapse" aria-labelledby="heading15">
+                            <div class="faq-body">
+                                Mid Size Company, Small Business, Enterprise, Freelance, Nonprofit, and Government are some of the users and business types that Cooperative Society Software works with.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h5 id="heading16" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse16" aria-controls="collapse16">
+                            What is NBFC Software?
+                        </h5>
+                        <div id="collapse16" class="accordion-collapse collapse" aria-labelledby="heading16">
+                            <div class="faq-body">
+                                NBFC is a user-friendly software programme for tracking loan payback transactions that may be incorporated with mobile devices as a cutting-edge tool for the microfinance industry.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h5 id="heading17" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse17" aria-controls="collapse17">
+                            What distinguishes banking from microfinance?
+                        </h5>
+                        <div id="collapse17" class="accordion-collapse collapse" aria-labelledby="heading17">
+                            <div class="faq-body">
+                                Banks are institutions of finance that offer banking and other financial services, including taking deposits and lending money to clients. On the other hand, MFIs primarily target underprivileged families in rural regions to provide them with access to financial services including extremely small loans (micro credit) to support their small business investments or expansion.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h5 id="heading18" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse18" aria-controls="collapse18">
+                            Institutions providing microcredit are they governed?
+                        </h5>
+                        <div id="collapse18" class="accordion-collapse collapse" aria-labelledby="heading18">
+                            <div class="faq-body">
+                                The Reserve Bank of India oversees Microfinance Institutions in India through its master circulars relating to NBFC-MFIs. In accordance with RBI Circular No. DNBS (PD) CC No. 395/03. 10. 38/2014–2015
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h5 id="heading19" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse19" aria-controls="collapse19">
+                            What kind of people use microfinance?
+                        </h5>
+                        <div id="collapse19" class="accordion-collapse collapse" aria-labelledby="heading19">
+                            <div class="faq-body">
+                                Clients of microfinance organisations are either below or over the poverty line and do not otherwise have access to traditional financial institutions like banks for financial services. They may live in rural or metropolitan regions, but they are unable to use financial services because they lack the necessary documentation or collateral security.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h5 id="heading20" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse20" aria-controls="collapse20">
+                            What is the Need for Nidhi Software?
+                        </h5>
+                        <div id="collapse20" class="accordion-collapse collapse" aria-labelledby="heading20">
+                            <div class="faq-body">
+                                Your company procedures will be automated by our Nidhi Software, improving productivity and responsiveness while saving you time and money. Nidhi Business Software was developed to satisfy your individual requirements. In addition to being far more powerful, it can also be less expensive than commercial software solutions. By lowering the number of hours required to complete time-consuming management and administrative operations, you may boost productivity, drive down costs, and boost profitability. We adhere to a clear and quantifiable quality policy across the whole organization. Our processes and techniques are continuously reviewed and changed to stay up with the latest technological advancements and client demands.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <h5 id="heading21" class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapse21" aria-controls="collapse21">
+                            How can I acquire a free Nidhi Software demo?
+                        </h5>
+                        <div id="collapse21" class="accordion-collapse collapse" aria-labelledby="heading21">
+                            <div class="faq-body">
+                                Whether you're searching for the finest Nidhi software, the pricing of Nidhi software, or a Nidhi software demo. <a data-bs-toggle="modal" href="#exampleModalToggle1">Get a free quote right away</a>.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 ">
+                <div class="faq-image">
+                    <img src="~/Content/assets/images/Software_Image/faqs_Image.webp" alt="Unicorn Technology FAQs">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+

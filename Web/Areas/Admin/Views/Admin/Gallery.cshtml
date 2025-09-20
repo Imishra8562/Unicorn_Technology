@@ -1,0 +1,189 @@
+﻿@model Web.Models.AdminModel
+@{
+    ViewBag.Title = "Gallery";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPage.cshtml";
+    int i = 0;
+}
+
+@if (Model.Gallery_Obj == null)
+{
+    <div class="page-wrapper">
+        <div class="page-content">
+            <!--breadcrumb-->
+            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+                <div class="breadcrumb-title pe-3">Master</div>
+                <div class="ps-3">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item">
+                                <a href="javascript:;"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">Gallery Image</li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+            <!--end breadcrumb-->
+            <div class="row">
+                <div class="col-xl-12 mx-auto">
+
+                    <h6 class="mb-0 text-uppercase">Gallery Image</h6>
+                    <hr />
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="p-4 border rounded">
+                                @using (Html.BeginForm("SaveGallery", "Admin", FormMethod.Post, new { @Class = "row g-3 needs-validation", @novalidate = "", @enctype = "multipart/form-data" }))
+                                {
+                                    
+                                    <div class="col-md-6 position-relative">
+                                        <label for="Gallery_Obj_FK_Portfolio_Id" class="form-label"> Portfolio Name *</label>
+                                        @Html.DropDownListFor(m => m.Gallery_Obj.FK_Portfolio_Id, new SelectList(Model.List_Portfolio_Obj, "Portfolio_Id", "Portfolio_Name"), "-- Portfolio --", new { @class = "form-control", @required = "required" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                        <div class="invalid-tooltip">Please select Portfolio.</div>
+                                    </div>
+                                    <div class="col-md-6 position-relative">
+                                        <label for="Gallery_Obj_Gallery_Image" class="form-label"> Gallery Image *</label>
+                                        @Html.TextBoxFor(m => m.Gallery_Image, new { @class = "form-control", @type = "file", @placeholder = "Gallery Image", @required = "required" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                        <div class="invalid-tooltip">Please Upload Gallery Image.</div>
+                                    </div>
+                                    <div class="col-md-12 position-relative">
+                                        <label for="Gallery_Obj_Description" class="form-label"> Description </label>
+                                        @Html.TextAreaFor(m => m.Gallery_Obj.Description, new { @class = "form-control", @type = "text", @placeholder = "Description" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn-light" type="submit">Submit form</button>
+                                    </div>
+
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--end row-->
+        </div>
+    </div>
+
+    <div class="page-wrapper">
+        <div class="page-content">
+            <h6 class="mb-0 text-uppercase">Gallery Table</h6>
+            <hr />
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="example2" class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Portfolio Name</th>
+                                    <th>Gallery image</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.List_Gallery_Obj != null && Model.List_Gallery_Obj.Count > 0)
+                                {
+                                    foreach (var items in Model.List_Gallery_Obj)
+                                    {
+                                        <tr>
+                                            <td>@(++i)</td>
+                                            <td>@items.Portfolio_Name</td>
+                                            @if (items.Gallery_Image != null)
+                                            {
+                                                <td><img src="@Url.Content(items.Gallery_Image)" style=" width: 100px;height: 60px;" /></td>
+                                            }
+                                            else
+                                            {
+                                                <td></td>
+                                            }
+                                            <td>
+                                                <a href="@Url.Action("Gallery", "Admin", new { Gallery_Id = items.Gallery_Id })" class="btn btn-warning"><i class='bx bxs-edit'></i> </a>
+
+                                                <a href="@Url.Action("DeleteGallery", "Admin", new { Gallery_Id = items.Gallery_Id })" class="btn btn-danger"><i class='bx bxs-trash'></i></a>
+
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+}
+else
+{
+    <div class="page-wrapper">
+        <div class="page-content">
+            <!--breadcrumb-->
+            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+                <div class="breadcrumb-title pe-3">Admin Master</div>
+                <div class="ps-3">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item">
+                                <a href="javascript:;"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">Gallery</li>
+                        </ol>
+                    </nav>
+                </div>
+
+            </div>
+            <!--end breadcrumb-->
+            <div class="row">
+                <div class="col-xl-12 mx-auto">
+
+                    <h6 class="mb-0 text-uppercase">Gallery</h6>
+                    <hr />
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="p-4 border rounded">
+                                @using (Html.BeginForm("UpdateGallery", "Admin", FormMethod.Post, new { @Class = "row g-3 needs-validation", @novalidate = "", @enctype = "multipart/form-data" }))
+                                {
+                                    
+                                    <div class="col-md-6 position-relative">
+                                        <label for="Gallery_Obj_FK_Portfolio_Id" class="form-label"> Portfoliot Name *</label>
+                                        @Html.DropDownListFor(m => m.Gallery_Obj.FK_Portfolio_Id, new SelectList(Model.List_Portfolio_Obj, "Portfolio_Id", "Portfolio_Name"), "-- Portfolio --", new { @class = "form-control", @required = "required" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                        <div class="invalid-tooltip">Please select Portfolio.</div>
+                                    </div>
+                                    <div class="col-md-6 position-relative">
+                                        <label for="Gallery_Obj_Gallery_Image" class="form-label"> Gallery Image *</label>
+                                        @Html.TextBoxFor(m => m.Gallery_Image, new { @class = "form-control", @type = "file", @placeholder = "Gallery Image" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                        <div class="invalid-tooltip">Please Upload Gallery Image.</div>
+                                    </div>
+                                    <div class="col-md-12 position-relative">
+                                        <label for="Gallery_Obj_Description" class="form-label"> Description </label>
+                                        @Html.TextAreaFor(m => m.Gallery_Obj.Description, new { @class = "form-control", @type = "text", @placeholder = "Description" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                    </div>
+                                    @Html.HiddenFor(x => x.Gallery_Obj.Gallery_Id)
+                                    @Html.HiddenFor(x => x.Gallery_Obj.FK_Portfolio_Id)
+                                    @Html.HiddenFor(x => x.Gallery_Obj.Gallery_Image)
+                                    <div class="col-12">
+                                        <button class="btn btn-light" type="submit">Update form</button>
+                                    </div>
+
+                                }
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--end row-->
+        </div>
+    </div>
+}

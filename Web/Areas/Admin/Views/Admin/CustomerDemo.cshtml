@@ -1,0 +1,92 @@
+﻿@model Web.Models.AdminModel
+@{
+    ViewBag.Title = "CustomerDemo";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPage.cshtml";
+    int i = 0;
+}
+
+<div class="page-wrapper">
+    <div class="page-content">
+        <h6 class="mb-0 text-uppercase">Customer Request Demo Table</h6>
+        <hr />
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="example2" class="table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th>S.No</th>
+                                <th>Code</th>
+                                <th>Name</th>
+                                <th>Phone No</th>
+                                <th>Email</th>
+                                <th>Product Name</th>
+                                <th>Demo Date</th>
+                                <th>Message</th>
+                                <th>Enquiry Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.List_CustomerDemo_Obj != null && Model.List_CustomerDemo_Obj.Count > 0)
+                            {
+                                foreach (var items in Model.List_CustomerDemo_Obj)
+                                {
+                                    <tr>
+                                        <td>@(++i)</td>
+                                        <td>@items.Customer_Demo_No</td>
+                                        <td>@items.Customer_Name</td>
+                                        <td>@items.Customer_Mobile_No</td>
+                                        <td>@items.Customer_Email</td>
+                                        <td>@items.Product_Name</td>
+                                        <td>@items.Demo_Date</td>
+                                        <td>@items.Message</td>
+                                        <td>@items.Created_On</td>
+                                        <td>
+                                            @if (items.Is_Final_Submit == false)
+                                            {
+                                                <button type="button" class="btn btn-danger" onclick="Modal(@items.Customer_Demo_Id)" data-bs-toggle="modal" data-bs-target="#examplesecondaryModal">Follow Up</button>
+                                            }
+                                            else
+                                            {
+                                                <button type="button" class="btn btn-success">Completed</button>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col">
+                    <div class="modal fade" id="examplesecondaryModal" tabindex="-1" aria-hidden="true">
+                        <div class="modal-dialog modal-lg modal-dialog-centered ">
+                            <div class="modal-content bg-black">
+                                <div class="modal-header">
+                                    <h5 class="modal-title text-white">Follow Up</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <div id="DemoFollowUp"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function Modal(Customer_Demo_Id) {
+        $.ajax({
+            url: '@Url.Action("DemoFollowUp", "Admin")',
+            type: 'GET',
+            data: {
+                Customer_Demo_Id: Customer_Demo_Id
+            }
+        }).done(function (result) {
+
+            $('#DemoFollowUp').html(result);
+        });
+    };
+</script>

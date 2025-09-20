@@ -1,0 +1,79 @@
+﻿
+@model Web.Models.AdminModel
+
+
+
+<div class="modal-body text-white">
+    <div class="row">
+        <div class="col-xl-12 mx-auto">
+            <h6 class="text-uppercase"> Customer Enquiry Follow Up</h6>
+            <hr />
+            <div class="card">
+                <div class="card-body">
+                    <div class="">
+                        @using (Html.BeginForm("SaveEnquiryFollowUp", "Admin", FormMethod.Post, new { @Class = "row g-3 needs-validation", @novalidate = "true", @enctype = "multipart/form-data" }))
+                        {
+                            <div class="col-md-4 position-relative">
+                                <label for="CustomerEnquiry_Obj_Customer_Enquiry_No" class="form-label">Customer Enquiry No </label>
+                                @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Enquiry_No, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                            </div>
+
+                            <div class="col-md-4 position-relative">
+                                <label for="CustomerEnquiry_Obj_Customer_Name" class="form-label">Customer Name </label>
+                                @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Name, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                            </div>
+
+                            <div class="col-md-4 position-relative">
+                                <label for="CustomerEnquiry_Obj_Customer_Email" class="form-label">Customer Email </label>
+                                @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Email, new { @class = "form-control", @type = "email", @readonly = "readonly" })
+
+                            </div>
+
+                            <div class="col-md-6 position-relative">
+                                <label for="CustomerEnquiry_Obj_Customer_Mobile_No" class="form-label">Customer Mobile No </label>
+                                @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Mobile_No, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                            </div>
+                            <div class="col-md-6 position-relative">
+                                <label for="CustomerEnquiry_Obj_Customer_Mobile_No" class="form-label">Customer Enquiry Date </label>
+                                @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Created_On, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                            </div>
+
+                            <div class="col-md-12 position-relative">
+                                <label for="CustomerEnquiry_Obj_Message" class="form-label">Customer Message </label>
+                                @Html.TextAreaFor(m => m.CustomerEnquiry_Obj.Message, new { @class = "form-control", @type = "text", @readonly = "readonly" })
+                            </div>
+
+                            <div class="col-md-12 position-relative">
+                                <label for="EnquiryFollowUp_Obj_Enquiry_Follow_Up_By" class="form-label">Follow Up By </label>
+                                @Html.TextBoxFor(m => m.EnquiryFollowUp_Obj.Enquiry_Follow_Up_By, new { @class = "form-control", @type = "text", @placeholder = "Name", @required = "required" })
+                                <div class="valid-tooltip">Looks good!</div>
+                                <div class="invalid-tooltip">Please enter Name.</div>
+                            </div>
+
+                            <div class="col-md-12 position-relative">
+                                <label for="EnquiryFollowUp_Obj_Description" class="form-label">Customer Response </label>
+                                @Html.TextAreaFor(m => m.EnquiryFollowUp_Obj.Description, new { @class = "form-control", @type = "text", @placeholder = "Customer Response", @required = "required" })
+                                <div class="valid-tooltip">Looks good!</div>
+                                <div class="invalid-tooltip">Please enter Customer Response.</div>
+                            </div>
+
+                            <div class="col-md-3 position-relative">
+                                <label for="CustomerEnquiry_Obj_Is_Final_Submit" class="form-label">Enquiry Close </label>
+                                @Html.DropDownListFor(m => m.CustomerEnquiry_Obj.Is_Final_Submit, new List<SelectListItem> { new SelectListItem { Text = "Yes", Value = "true" }, new SelectListItem { Text = "No", Value = "false" } }, "-- Is Enquiry Close --", new { @class = "form-control" })
+                                <div class="valid-tooltip">Looks good!</div>
+                                <div class="invalid-tooltip">Please submit enquiry close or not.</div>
+                            </div>
+                            @Html.HiddenFor(x => x.CustomerEnquiry_Obj.Customer_Enquiry_Id)
+                            @Html.HiddenFor(x => x.EnquiryFollowUp_Obj.FK_Customer_Enquiry_Id, new { @Value = Model.CustomerEnquiry_Obj.Customer_Enquiry_Id })
+
+                            <div class="col-12">
+                                <button class="btn btn-light" type="submit">Submit form</button>
+                            </div>
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

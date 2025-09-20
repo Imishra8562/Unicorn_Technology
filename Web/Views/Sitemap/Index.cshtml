@@ -1,0 +1,21 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sitemap</title>
+</head>
+<body>
+    <h1>Sitemap</h1>
+    <ul>
+        @foreach (var link in Model)
+        {
+            <li><a href="@link">@link</a></li>
+        }
+    </ul>
+</body>
+</html>

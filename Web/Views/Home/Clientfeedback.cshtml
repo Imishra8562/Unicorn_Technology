@@ -1,0 +1,172 @@
+﻿@model Web.Models.HomeModel
+@{
+    ViewBag.Title = "Clientfeedback";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<head>
+    <title>@Model.Client_Seo_Obj.Page_Title</title>
+    <meta name="description" content="@Model.Client_Seo_Obj.Description" />
+    <meta name="keywords" content="@Model.Client_Seo_Obj.Keyword" />
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://unicorntechnology.co.in/@Model.Client_Seo_Obj.Client_Page_Link" />
+    <!-- Open Graph (Facebook, LinkedIn) -->
+    <meta property="og:title" content="@Model.Client_Seo_Obj.Og_Title" />
+    <meta property="og:description" content="@Model.Client_Seo_Obj.Og_Description" />
+    <meta property="og:image" content="https://unicorntechnology.co.in/@Model.Client_Seo_Obj.Og_Image.Replace("~/", "")" />
+    <meta property="og:image:alt" content="@Model.Client_Seo_Obj.Alt_Og_Image" />
+</head>
+<div class="inner-banner">
+    <a href="#feedback" class="down-arrow">
+        <img src="~/Content/assets/images/icons/down-arrow.svg" alt="image">
+    </a>
+    <div class="bread-shape-left">
+        <img src="~/Content/assets/images/bg/bread-shape-1.svg" alt="image">
+    </div>
+    <div class="bread-shape-right">
+        <img src="~/Content/assets/images/bg/bread-shape-2.svg" alt="image">
+    </div>
+    <div class="container">
+        <div class="row d-flex justify-content-center align-items-center text-center">
+            <div class="col-md-12">
+                <h1 class="inner-banner-title wow fadeInLeft" data-wow-duration="1.5s" data-wow-delay=".2s">Our Client</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb gap-3">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Home","Home")">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Our Client</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Responsive Client Logo Grid -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-primary text-uppercase fw-semibold">Our Clients</h6>
+            <h2 class="fw-bold">Trusted By Leading Institutions</h2>
+        </div>
+        <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-6 g-4 justify-content-center align-items-center">
+            @foreach (var item in Model.List_ClientFeedback_Obj)
+            {
+                var logoPath = string.IsNullOrEmpty(item.Client_Logo) ? Url.Content("~/Areas/Admin/Content/logo/file-upload.png"): Url.Content(item.Client_Logo);
+
+                <div class="col text-center">
+                    <img src="@logoPath" alt="@item.Client_Name" class="img-fluid client-logo grayscale-hover" style="max-height: 80px; object-fit: contain;" />
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h6 class="text-primary fw-semibold text-uppercase">Testimonials</h6>
+        </div>
+
+        <div class="swiper client-testimonials">
+            <div class="swiper-wrapper">
+                @foreach (var item in Model.List_ClientFeedback_Obj)
+                {
+                    var logoPath = string.IsNullOrEmpty(item.Client_Logo)
+                        ? Url.Content("~/Areas/Admin/Content/logo/file-upload.png")
+                        : Url.Content(item.Client_Logo);
+
+                    <div class="swiper-slide">
+                        <div class="p-4 shadow-sm rounded bg-white h-100 d-flex flex-column justify-content-between" style="max-width: 500px; margin: auto;">
+                            <div>
+                                <div class="d-flex align-items-center mb-3">
+                                    @{
+                                        decimal rating = item.Rating ?? 0; // Handle null
+                                        int fullStars = (int)Math.Floor(rating);
+                                        bool hasHalfStar = (rating - fullStars) >= 0.5m;
+                                        int emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+                                    }
+
+                                    @for (int i = 0; i < fullStars; i++)
+                                    {
+                                        <i class="bi bi-star-fill text-warning me-1"></i> <!-- Full star -->
+                                    }
+                                    @if (hasHalfStar)
+                                    {
+                                        <i class="bi bi-star-half text-warning me-1"></i> <!-- Half star -->
+                                    }
+                                    @for (int i = 0; i < emptyStars; i++)
+                                    {
+                                        <i class="bi bi-star text-warning me-1"></i> <!-- Empty star -->
+                                    }
+                                </div>
+
+                                <p class="mb-4 text-muted fst-italic">"@item.Client_Description"</p>
+                            </div>
+
+                            <div class="d-flex align-items-center mt-auto pt-3 border-top">
+                                <div class="me-3">
+                                    <img src="@logoPath"
+                                         alt="@item.Client_Name"
+                                         class="rounded-circle"
+                                         style="width: 150px; height: 75px; object-fit: cover;" />
+                                </div>
+                                <div>
+                                    <h6 class="mb-0 fw-semibold">@item.Client_Name</h6>
+                                    <small class="text-muted">@item.Client_Organization</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+
+            </div>
+            <div class="swiper-pagination mt-4 text-center"></div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="py-5 text-white bg-dark">
+    <div class="container">
+        <div class="row justify-content-center text-center">
+            <div class="col-lg-8">
+                <h2 class="display-5 fw-bold mb-4">Ready to Transform Your Financial Operations?</h2>
+                <p class="lead mb-4">Join hundreds of financial institutions who trust Unicorn Technology for their software needs.</p>
+                <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                    <a href="@Url.Action("Contact","Home")" class="btn btn-light btn-lg px-4">Request a Demo</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Swiper Initialization -->
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (document.querySelector('.client-testimonials')) {
+            new Swiper('.client-testimonials', {
+                slidesPerView: 1,
+                spaceBetween: 30,
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true,
+                },
+                breakpoints: {
+                    768: {
+                        slidesPerView: 2,
+                        spaceBetween: 20
+                    },
+                    992: {
+                        slidesPerView: 3,
+                        spaceBetween: 30
+                    }
+                }
+            });
+        }
+    });
+</script>

@@ -1,0 +1,75 @@
+﻿@model Web.Models.HomeModel
+@{
+    ViewBag.Title = "Gallery";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<head>
+    <title>Gallery - Unicorn Technology</title>
+    <meta name="keyword" content="Gallery - Unicorn Technology" />
+    <meta name="description" content="You can find everything you need for software development at Unicorn Technology.We put our customers first and have all the solutions to your problems with Microfinance, Nidhi Banking, NBFC and Cooperative software." />
+    <meta name=news_keywords content="Gallery - Unicorn Technology">
+    <meta name=standout content="You can find everything you need for software development at Unicorn Technology.We put our customers first and have all the solutions to your problems with Microfinance, Nidhi Banking, NBFC and Cooperative software.">
+    <meta property="og:url" content="https://unicorntechnology.co.in/Home/Gallery" />
+    <meta property=og:site_name content="UNICORN TECHNOLOGY">
+    <meta property=og:see_also content=https://unicorntechnology.co.in/Home/Gallery />
+    <meta property=og:see_also content=https://unicorntechnology.co.in/Home/Contact />
+    <meta property="og:image" content="https://unicorntechnology.co.in/Content/assets/images/unicorn-logo-new.png" />
+    <meta property=og:image:url content="https://unicorntechnology.co.in/Content/assets/images/unicorn-logo-new.png" />
+    <meta property="og:image:secure_url" content="https://unicorntechnology.co.in/Content/assets/images/unicorn-logo-new.png" />
+    <meta property="og:title" content="Gallery - Unicorn Technology" />
+    <meta property="og:description" content="You can find everything you need for software development at Unicorn Technology.We put our customers first and have all the solutions to your problems with Microfinance, Nidhi Banking, NBFC and Cooperative software." />
+    <meta property="og:image:alt" content="Logo" />
+    <meta property=og:image:type content=image/jpeg>
+    <meta property=og:image:width content=1200>
+    <meta property=og:image:height content=630>
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://unicorntechnology.co.in/Home/Gallery" />
+    <meta property="twitter:title" content="Gallery - Unicorn Technology">
+    <meta property="twitter:description" content="You can find everything you need for software development at Unicorn Technology.We put our customers first and have all the solutions to your problems with Microfinance, Nidhi Banking, NBFC and Cooperative software.">
+    <meta property="twitter:image" content="https://unicorntechnology.co.in/Content/assets/images/unicorn-logo-new.png">
+    <meta name=twitter:image:width content=1200>
+    <meta name=twitter:image:height content=630>
+    <link rel="canonical" href="https://unicorntechnology.co.in/Home/Gallery">
+</head>
+<div class="inner-banner">
+    <a href="#Image" class="down-arrow">
+        <img src="~/Content/assets/images/icons/down-arrow.svg" alt="image">
+    </a>
+    <div class="bread-shape-left">
+        <img src="~/Content/assets/images/bg/bread-shape-1.svg" alt="bread-shape-1">
+    </div>
+    <div class="bread-shape-right">
+        <img src="~/Content/assets/images/bg/bread-shape-2.svg" alt="bread-shape-2">
+    </div>
+    <div class="container">
+        <div class="row d-flex justify-content-center align-items-center text-center">
+            <div class="col-md-12">
+                <h2 class="inner-banner-title wow fadeInLeft" data-wow-duration="1.5s" data-wow-delay=".2s">Product Image</h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb gap-3">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Home","Home")">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page"> Product Image</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="gallery-section bg-color2 pt-120 pb-120" id="image">
+    <div class="container">
+        <div class="row align-items-center justify-content-center g-4">
+            @foreach (var items in Model.List_Gallery_Obj)
+            {
+                <div class="col-lg-4 col-sm-6 col-12">
+                    @if (!string.IsNullOrEmpty(items.Gallery_Image))
+                    {
+                        <a href="@Url.Content(items.Gallery_Image)" class="gallery-img" data-fancybox="gallery" data-cursor="View">
+                            <img class="img-fluid" src="@Url.Content(items.Gallery_Image)" alt="image">
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>
+

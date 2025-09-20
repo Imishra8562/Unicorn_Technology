@@ -1,0 +1,367 @@
+﻿@model Web.Models.AdminModel
+@{
+    ViewBag.Title = "Blog";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPage.cshtml";
+    int i = 0;
+}
+<style>
+    .ck.ck-editor__main > .ck-editor__editable {
+        background-color: transparent !important;
+        border-radius: 0;
+    }
+    figure.image {
+        display: block;
+        margin: 1rem auto;
+        text-align: center;
+    }
+
+    .image-style-align-left {
+        float: left;
+        margin-right: 1rem;
+    }
+
+    .image-style-align-right {
+        float: right;
+        margin-left: 1rem;
+    }
+
+    .image-style-align-center {
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+</style>
+<script src="https://cdn.ckeditor.com/ckeditor5/39.0.1/classic/ckeditor.js"></script>
+
+@if (Model.Blog_Obj == null)
+{
+    <div class="page-wrapper">
+        <div class="page-content">
+            <!--breadcrumb-->
+            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+                <div class="breadcrumb-title pe-3">Admin Master</div>
+                <div class="ps-3">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item">
+                                <a href="javascript:;"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">Blog</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-12 mx-auto">
+                    <h6 class="mb-0 text-uppercase"> Add Blog</h6>
+                    <hr />
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="p-4 border rounded">
+                                @using (Html.BeginForm("SaveBlog", "Admin", FormMethod.Post, new { @Class = "row g-3 needs-validation", @novalidate = "true", @enctype = "multipart/form-data" }))
+                                {
+                                    <div class="col-md-4">
+                                        <label for="validationCustom01" class="form-label">Blog Category</label>
+                                        @Html.DropDownListFor(m => m.Blog_Obj.FK_Blog_Category_Id, new SelectList(Model.List_BlogCategory_Obj, "Blog_Category_Id", "Category_Name"), "-- Blog Category Name --", new { @class = "form-control", @id = "validationCustom01", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please select your Blog Category.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label for="validationCustom02" class="form-label">Blog Title</label>
+                                        @Html.TextBoxFor(m => m.Blog_Obj.Blog_Heading, new { @class = "form-control", @type = "text", @id = "validationCustom02", @placeholder = "Blog Title", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Blog Title.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="validationCustom03" class="form-label">Blog Image</label>
+                                        @Html.TextBoxFor(m => m.Blog_Image, new { @class = "form-control", @type = "file", @id = "validationCustom03", @placeholder = "Blog Image", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Upload your Blog Image.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="validationCustom04" class="form-label">Meta Og Image</label>
+                                        @Html.TextBoxFor(m => m.Meta_Og_Image, new { @class = "form-control", @type = "file", @id = "validationCustom04", @placeholder = "Meta Og Image", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Upload your Meta Og Image.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="validationCustom05" class="form-label">Image Alt Tag</label>
+                                        @Html.TextAreaFor(m => m.Blog_Obj.Meta_alt_tag, new { @class = "form-control", @type = "text", @id = "validationCustom05", @placeholder = "Image Alt Tag", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Image Alt Tag.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="validationCustom06" class="form-label">Meta Keyword</label>
+                                        @Html.TextAreaFor(m => m.Blog_Obj.Meta_Keyword, new { @class = "form-control", @type = "text", @id = "validationCustom06", @placeholder = "Meta Keyword", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Meta Keyword.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="validationCustom07" class="form-label">Meta Description</label>
+                                        @Html.TextAreaFor(m => m.Blog_Obj.Meta_Description, new { @class = "form-control", @type = "text", @id = "validationCustom03", @placeholder = "Meta Description", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Meta Description.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="validationCustom02" class="form-label">Blog Details Link</label>
+                                        @Html.TextBoxFor(m => m.Blog_Obj.Blog_Link, new { @class = "form-control", @type = "text", @id = "validationCustom02", @placeholder = "Blog Link", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Blog Link.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="validationCustom02" class="form-label">Blog Details Heading</label>
+                                        @Html.TextBoxFor(m => m.Blog_Obj.Blog_details, new { @class = "form-control", @type = "text", @id = "validationCustom02", @placeholder = "Blog Details", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Blog Details.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label for="textarea" class="form-label">Blog Description</label>
+                                        @Html.TextAreaFor(m => m.Blog_Obj.Blog_Description, new { @class = "form-control", @style = "background: transparent;", @id = "textarea", @placeholder = "Description", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please enter your description.
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button class="btn btn-light" type="submit">Submit form</button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="page-wrapper">
+        <div class="page-content">
+            <h6 class="mb-0 text-uppercase">Blog</h6>
+            <hr />
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table id="example2" class="table table-striped table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>S.No</th>
+                                    <th>Category Name</th>
+                                    <th>Blog Image</th>
+                                    <th>Blog Heading</th>
+                                    <th>Blog Date</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.List_Blog_Obj != null && Model.List_Blog_Obj.Count > 0)
+                                {
+                                    foreach (var items in Model.List_Blog_Obj)
+                                    {
+                                        <tr>
+                                            <td>@(++i)</td>
+                                            <td>@items.Category_Name</td>
+                                            @if (items.Blog_Image != null)
+                                            {
+                                                <td><img src="@Url.Content(items.Blog_Image)" style=" width: 100px;height: 60px;" /></td>
+                                            }
+                                            else
+                                            {
+                                                <td></td>
+                                            }
+                                            <td>@items.Blog_Heading</td>
+                                            <td>@items.Created_On</td>
+                                            <td><a href="@Url.Action("BlogFAQ", "Admin", new { Blog_Link = items.Blog_Link })" class="btn btn-outline-dark" role="button">Add Faqs</a></td>
+
+                                            <td>
+                                                <a href="@Url.Action("Blog","Admin", new { Blog_Id= items.Blog_Id })" class="btn btn-warning"><i class='bx bxs-edit'></i> </a>
+                                                <a href="@Url.Action("DeleteBlog","Admin", new { Blog_Id= items.Blog_Id })" class="btn btn-danger"><i class='bx bxs-trash'></i></a>
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <div class="page-wrapper">
+        <div class="page-content">
+            <div class="page-breadcrumb d-none d-sm-flex align-items-center mb-3">
+                <div class="breadcrumb-title pe-3">Admin Master</div>
+                <div class="ps-3">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0">
+                            <li class="breadcrumb-item">
+                                <a href="javascript:;"><i class="bx bx-home-alt"></i></a>
+                            </li>
+                            <li class="breadcrumb-item active" aria-current="page">Blog</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xl-12 mx-auto">
+                    <h6 class="mb-0 text-uppercase"> Update Blog</h6>
+                    <hr />
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="p-4 border rounded">
+                                @using (Html.BeginForm("UpdateBlog", "Admin", FormMethod.Post, new { @Class = "row g-3 needs-validation", @novalidate = "true", @enctype = "multipart/form-data" }))
+                                {
+                                    <div class="col-md-4">
+                                        <label for="validationCustom01" class="form-label">Blog Category</label>
+                                        @Html.DropDownListFor(m => m.Blog_Obj.FK_Blog_Category_Id, new SelectList(Model.List_BlogCategory_Obj, "Blog_Category_Id", "Category_Name"), "-- Blog Category Name --", new { @class = "form-control", @id = "validationCustom01", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please select your Blog Category.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-8">
+                                        <label for="validationCustom02" class="form-label">Blog Title</label>
+                                        @Html.TextBoxFor(m => m.Blog_Obj.Blog_Heading, new { @class = "form-control", @type = "text", @id = "validationCustom02", @placeholder = "Blog Title", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Blog Title.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="validationCustom03" class="form-label">Blog Image</label>
+                                        @Html.TextBoxFor(m => m.Blog_Image, new { @class = "form-control", @type = "file", @id = "validationCustom03", @placeholder = "Blog Image" })
+                                        <div class="invalid-feedback">
+                                            Please Upload your Blog Image.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="validationCustom04" class="form-label">Meta Og Image</label>
+                                        @Html.TextBoxFor(m => m.Meta_Og_Image, new { @class = "form-control", @type = "file", @id = "validationCustom04", @placeholder = "Meta Og Image" })
+                                        <div class="invalid-feedback">
+                                            Please Upload your Meta Og Image.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="validationCustom05" class="form-label">Image Alt Tag</label>
+                                        @Html.TextAreaFor(m => m.Blog_Obj.Meta_alt_tag, new { @class = "form-control", @type = "text", @id = "validationCustom05", @placeholder = "Image Alt Tag", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Image Alt Tag.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="validationCustom06" class="form-label">Meta Keyword</label>
+                                        @Html.TextAreaFor(m => m.Blog_Obj.Meta_Keyword, new { @class = "form-control", @type = "text", @id = "validationCustom06", @placeholder = "Meta Keyword", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Meta Keyword.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label for="validationCustom07" class="form-label">Meta Description</label>
+                                        @Html.TextAreaFor(m => m.Blog_Obj.Meta_Description, new { @class = "form-control", @type = "text", @id = "validationCustom03", @placeholder = "Meta Description", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Meta Description.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="validationCustom02" class="form-label">Blog Details Link</label>
+                                        @Html.TextBoxFor(m => m.Blog_Obj.Blog_Link, new { @class = "form-control", @type = "text", @id = "validationCustom02", @placeholder = "Blog Link", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Blog Link.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="validationCustom02" class="form-label">Blog Details Heading</label>
+                                        @Html.TextBoxFor(m => m.Blog_Obj.Blog_details, new { @class = "form-control", @type = "text", @id = "validationCustom02", @placeholder = "Blog Details", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please Enter your Blog Details.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12" style="margin-bottom:66px;">
+                                        <label for="textarea" class="form-label">Blog Description</label>
+                                        @Html.TextAreaFor(m => m.Blog_Obj.Blog_Description, new { @class = "form-control", @style = "background: transparent;", @id = "textarea", @placeholder = "Description", @required = "required" })
+                                        <div class="invalid-feedback">
+                                            Please enter your description.
+                                        </div>
+                                    </div>
+                                    @Html.HiddenFor(x => x.Blog_Obj.Blog_Id)
+                                    @Html.HiddenFor(x => x.Blog_Obj.Blog_Image)
+                                    @Html.HiddenFor(x => x.Blog_Obj.Meta_Og_Image)
+                                    @Html.HiddenFor(x => x.Blog_Obj.Blog_Description)
+                                    <div class="col-12">
+                                        <button class="btn btn-light" type="submit">Submit form</button>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.2/jquery.min.js" integrity="sha512-tWHlutFnuG0C6nQRlpvrEhE4QpkG1nn2MOUMWmUeRePl4e3Aki0VB6W1v3oLjFtd0hVOtRQ9PHpSfN6u6/QXkQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+@*<script>
+        ClassicEditor
+            .create(document.querySelector('#textarea'))
+            .catch(error => {
+                console.error(error);
+            });
+    </script>*@
+<script>
+    ClassicEditor
+        .create(document.querySelector('#textarea'), {
+            ckfinder: {
+                uploadUrl: '/Home/UploadImage'
+            },
+            toolbar: [
+                'heading', '|',
+                'bold', 'italic', 'link', 'bulletedList', 'numberedList', '|',
+                'imageUpload', 'imageResize', '|',
+                'imageStyle:alignLeft', 'imageStyle:alignCenter', 'imageStyle:alignRight',
+                '|', 'blockQuote', 'undo', 'redo'
+            ],
+            image: {
+                toolbar: [
+                    'imageTextAlternative', '|',
+                    'imageStyle:alignLeft', 'imageStyle:alignCenter', 'imageStyle:alignRight', '|',
+                    'resizeImage'
+                ],
+                styles: ['alignLeft', 'alignCenter', 'alignRight'],
+                resizeOptions: [
+                    {
+                        name: 'resizeImage:original',
+                        label: 'Original',
+                        value: null
+                    },
+                    {
+                        name: 'resizeImage:25',
+                        label: '25%',
+                        value: '25'
+                    },
+                    {
+                        name: 'resizeImage:50',
+                        label: '50%',
+                        value: '50'
+                    },
+                    {
+                        name: 'resizeImage:75',
+                        label: '75%',
+                        value: '75'
+                    }
+                ],
+                resizeUnit: '%'
+            }
+        })
+        .catch(error => {
+            console.error('CKEditor Error:', error);
+        });
+</script>
+

@@ -1,0 +1,805 @@
+﻿@model Web.Areas.Admin.Model.ProductModel
+@{
+    ViewBag.Title = "EditProductsDetails";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutPage.cshtml";
+    var Type = TempData["AlertType"] ?? string.Empty;
+    var Title = TempData["AlertTitle"] ?? string.Empty;
+    var Message = TempData["AlertMessage"] ?? string.Empty;
+
+    int i = 0;
+}
+<style>
+    /*@@import url('//netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-theme.min.css');*/
+    .panel-primary {
+        padding: 33px;
+        border-style: solid;
+        border-width: 0.1px;
+        margin-bottom: 3px;
+      /*box-shadow: rgba(0, 0, 0, 0.16) 0px 3px 6px, rgba(0, 0, 0, 0.23) 0px 3px 6px;*/
+        border-radius: 20px;
+    }
+
+    .pull-right {
+        position: absolute;
+        left: 50%;
+        position: relative;
+        left: 95%;
+        margin-top: 1%;
+        margin-bottom: 2%;
+    }
+
+    .stepwizard-step p {
+        margin-top: 0px;
+        color: #666;
+    }
+
+    .stepwizard-row {
+        display: table-row;
+    }
+
+    .stepwizard {
+        display: table;
+        width: 100%;
+        position: relative;
+    }
+
+    .stepwizard-step button[disabled] {
+        /*opacity: 1 !important;
+    filter: alpha(opacity=100) !important;*/
+    }
+
+    .stepwizard .btn.disabled, .stepwizard .btn[disabled], .stepwizard fieldset[disabled] .btn {
+        opacity: 1 !important;
+        color: #bbb;
+    }
+
+    .stepwizard-row:before {
+        top: 14px;
+        bottom: 0;
+        position: absolute;
+        content: " ";
+        width: 100%;
+        height: 1px;
+        background-color: #ccc;
+        z-index: 0;
+    }
+
+    .stepwizard-step {
+        display: table-cell;
+        text-align: center;
+        position: relative;
+    }
+
+    .btn-circle {
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        padding: 6px 0;
+        font-size: 12px;
+        line-height: 1.428571429;
+        border-radius: 15px;
+    }
+</style>
+<style>
+    .ck.ck-editor__main > .ck-editor__editable {
+        background-color: transparent !important;
+        border-radius: 0;
+    }
+</style>
+<script src="https://cdn.ckeditor.com/ckeditor5/12.0.0/classic/ckeditor.js"></script>
+<link src="https://cdnjs.cloudflare.com/ajax/libs/foundation/6.3.0/css/foundation.min.css" />
+<style>
+    @@import url(https://fonts.googleapis.com/icon?family=Material+Icons);
+    @@import url("https://fonts.googleapis.com/css?family=Raleway");
+
+    .box {
+        display: block;
+        min-width: 300px;
+        height: 300px;
+        margin: 0px;
+        background-color: white;
+        border-radius: 5px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        overflow: hidden;
+    }
+
+    .upload-options {
+        position: relative;
+        height: 75px;
+        background-color: cadetblue;
+        cursor: pointer;
+        overflow: hidden;
+        text-align: center;
+        transition: background-color ease-in-out 150ms;
+    }
+
+        .upload-options:hover {
+            background-color: #7fb1b3;
+        }
+
+        .upload-options .input {
+            width: 0.1px;
+            height: 0.1px;
+            opacity: 0;
+            overflow: hidden;
+            position: absolute;
+            z-index: -1;
+        }
+
+        .upload-options label {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            font-weight: 400;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+            .upload-options label::after {
+                content: "add";
+                font-family: "Material Icons";
+                position: absolute;
+                font-size: 2.5rem;
+                color: #e6e6e6;
+                top: calc(50% - 2.5rem);
+                left: calc(50% - 1.25rem);
+                z-index: 0;
+            }
+
+            .upload-options label span {
+                display: inline-block;
+                width: 50%;
+                height: 100%;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                overflow: hidden;
+                vertical-align: middle;
+                text-align: center;
+            }
+
+                .upload-options label span:hover i.material-icons {
+                    color: lightgray;
+                }
+
+    .js--image-preview {
+        height: 225px;
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        background-image: url("");
+        background-color: white;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: cover;
+    }
+
+        .js--image-preview::after {
+            content: "photo_size_select_actual";
+            font-family: "Material Icons";
+            position: relative;
+            font-size: 4.5em;
+            color: #e6e6e6;
+            top: calc(50% - 3rem);
+            left: calc(50% - 2.25rem);
+            z-index: 0;
+        }
+
+        .js--image-preview.js--no-default::after {
+            display: none;
+        }
+
+        .js--image-preview:nth-child(2) {
+            background-image: url("http://bastianandre.at/giphy.gif");
+        }
+
+    i.material-icons {
+        transition: color 100ms ease-in-out;
+        font-size: 2.25em;
+        line-height: 55px;
+        color: white;
+        display: block;
+    }
+
+    .drop {
+        display: block;
+        position: absolute;
+        background: rgba(95, 158, 160, 0.2);
+        border-radius: 100%;
+        transform: scale(0);
+    }
+
+    .animate {
+        -webkit-animation: ripple 0.4s linear;
+        animation: ripple 0.4s linear;
+    }
+
+    @@-webkit-keyframes ripple {
+        100% {
+            opacity: 0;
+            transform: scale(2.5);
+        }
+    }
+
+    @@keyframes ripple {
+        100% {
+            opacity: 0;
+            transform: scale(2.5);
+        }
+    }
+</style>
+@*<link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">*@
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<!------ Include the above in your HEAD tag ---------->
+<div class="wrapper">
+    <div class="page-wrapper">
+        <div class="page-content">
+            <div class="container mt-5">
+                <div class="stepwizard">
+                    <div class="stepwizard-row setup-panel">
+                        <div class="stepwizard-step col-xs-3 ">
+                            <a href="#step-1" type="button" class="btn btn-success btn-circle text-white">1</a>
+                            <p><small class="text-white">Steps - 1</small></p>
+                        </div>
+                        <div class="stepwizard-step col-xs-3 ">
+                            <a href="#step-2" type="button" class="btn btn-default btn-circle text-white" disabled="disabled">2</a>
+                            <p><small class="text-white">Steps - 2</small></p>
+                        </div>
+                        <div class="stepwizard-step col-xs-3">
+                            <a href="#step-3" type="button" class="btn btn-default btn-circle text-white" disabled="disabled">3</a>
+                            <p><small class="text-white">Steps - 3</small></p>
+                        </div>
+                        <div class="stepwizard-step col-xs-3">
+                            <a href="#step-4" type="button" class="btn btn-default btn-circle text-white" disabled="disabled">4</a>
+                            <p><small class="text-white">Confirm</small></p>
+                        </div>
+                    </div>
+                </div>
+
+                @if (Model.Products_Details_Obj != null)
+                {
+                    using (Html.BeginForm("UpdateProductsDetails", "Product", FormMethod.Post, new { @Class = "row g-3 needs-validation", @novalidate = "", @enctype = "multipart/form-data" }))
+                    {
+                        <div role="form">
+                            <div class="panel panel-primary setup-content" id="step-1">
+                                <div class="panel-heading">
+                                    <h3 class="panel-title">Steps - 1</h3>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-lg-6 position-relative ">
+                                            <label for="Products_Details_Obj_FK_Products_Id" class="form-label">Products Name *</label>
+                                            @Html.DropDownListFor(m => m.Products_Details_Obj.FK_Products_Id, new SelectList(Model.List_Products_Obj, "Products_Id", "Products_Name"), "-- Products  Name --", new { @class = "form-control", @id = "", @required = "required" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Products Name.</div>
+                                        </div>
+
+                                        <div class="col-lg-6 position-relative">
+                                            <label for="Products_Details_Obj_Product_Heading" class="form-label">Product Heading*</label>
+                                            @Html.TextBoxFor(m => m.Products_Details_Obj.Product_Heading, new { @class = "form-control", @type = "text", @placeholder = "Product Heading" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Product Heading.</div>
+                                        </div>
+
+                                        <div class="col-md-12 position-relative mt-2">
+                                            <label for="Products_Details_Obj_Product_Description" class="form-label">Product Description</label>
+                                            @Html.TextAreaFor(m => m.Products_Details_Obj.Product_Description, new { @class = "form-control", @style = "background: transparent;", @type = "text", @placeholder = "Product Description", @required = "required" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Product Description.</div>
+                                        </div>
+
+                                        <!--Start-->
+                                        <div class="col-md-12 position-relative mt-2">
+                                            <label for="Products_Details_Obj_About_Product_1" class="form-label"> About  Product 1 </label>
+                                            @Html.TextAreaFor(m => m.Products_Details_Obj.About_Product_1, new { @class = "form-control ", @style = "background: transparent;", @type = "text", @placeholder = "Product Description", @required = "required", @id = "ckeditor1" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter About_Product_1.</div>
+                                        </div>
+
+                                        <div class="col-md-12 position-relative mt-2 mb-3">
+                                            <label for="Products_Details_Obj_About_Product_2" class="form-label"> About Product 2</label>
+                                            @Html.TextAreaFor(m => m.Products_Details_Obj.About_Product_2, new { @class = "form-control", @style = "background: transparent;", @type = "text", @placeholder = "Product Description", @required = "required", @id = "ckeditor2" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter About Product 2.</div>
+                                        </div>
+
+                                        <hr style="height:4px" />
+                                        <h1> Upload Images</h1>
+
+                                        <div class="col-lg-6">
+                                            <div class="row">
+                                                <div class="col-md-12 position-relative">
+                                                    <label for="Banner_Images" class="form-label">Banner Images *</label>
+                                                    <!--Start-->
+                                                    <div class="box">
+                                                        <div class="js--image-preview"></div>
+                                                        <div class="upload-options">
+                                                            <label>
+                                                                @Html.TextBoxFor(m => m.Banner_Images_1, new { @class = "form-control input image-upload", @type = "file", @placeholder = "Banner Images", @accept = "image/*" })
+                                                            </label>
+                                                            <div class="invalid-tooltip">Please enter Banner Images.</div>
+                                                        </div>
+                                                    </div>
+                                                    <!--End-->
+                                                </div>
+
+                                                <div class="col-md-12 position-relative mt-2 mb-2">
+                                                    @Html.TextBoxFor(m => m.Products_Details_Obj.Alt_Banner_Images, new { @class = "form-control", @type = "text", @placeholder = "Alt Banner Images" })
+                                                    <div class="valid-tooltip">Looks good!</div>
+                                                    <div class="invalid-tooltip">Please enter Alt Banner Images.</div>
+                                                </div>
+
+                                                <div class="col-md-12 position-relative">
+                                                    <label for="About_Product_Images_2" class="form-label">About Product Images 2</label>
+                                                    <div class="box">
+                                                        <div class="js--image-preview"></div>
+                                                        <div class="upload-options">
+                                                            <label>
+                                                                @Html.TextBoxFor(m => m.About_Product_Images_2, new { @class = "form-control input image-upload", @type = "file", @placeholder = "Banner Images", @accept = "image/*" })
+                                                            </label>
+                                                            <div class="invalid-tooltip">Please enter Product Images 2.</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="col-md-12 position-relative mt-2 mb-2">
+
+                                                    @Html.TextBoxFor(m => m.Products_Details_Obj.Alt_About_Product_Images_2, new { @class = "form-control", @type = "text", @placeholder = "About Product Images 2" })
+                                                    <div class="valid-tooltip">Looks good!</div>
+                                                    <div class="invalid-tooltip">Please enter Alt About Product Images 2.</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="col-md-12 position-relative">
+                                                <label for="About_Product_Images_1" class="form-label">About Product Images 1</label>
+                                                <div class="box">
+                                                    <div class="js--image-preview"></div>
+                                                    <div class="upload-options">
+                                                        <label>
+                                                            @Html.TextBoxFor(m => m.About_Product_Images_1, new { @class = "form-control input image-upload", @type = "file", @placeholder = "Banner Images", @accept = "image/*" })
+                                                        </label>
+                                                        <div class="invalid-tooltip">Please enter Product Images 1.</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 position-relative mb-2 mt-2">
+                                                @Html.TextBoxFor(m => m.Products_Details_Obj.Alt_About_Product_Images_1, new { @class = "form-control", @type = "text", @placeholder = "About Product Images 1" })
+                                                <div class="valid-tooltip">Looks good!</div>
+                                                <div class="invalid-tooltip">Please enter Alt About Product Images 1.</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button class="btn btn-primary nextBtn pull-right" type="button">Next</button>
+                                </div>
+                            </div>
+
+                            <div class="panel panel-primary setup-content" id="step-2">
+                                <div class="panel-heading">
+                                    <h3 class="panel-title">Steps - 2</h3>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+
+                                        <div class="col-md-6 position-relative">
+                                            <label for="Overview_Heading" class="form-label">Overview Heading</label>
+                                            @Html.TextBoxFor(m => m.Products_Details_Obj.Overview_Heading, new { @class = "form-control", @type = "text", @placeholder = "Overview Heading" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Overview Heading.</div>
+                                        </div>
+
+                                        <div class="col-md-6 position-relative">
+                                            <label for="Products_Details_Obj_Overview_Description" class="form-label">Overview Description</label>
+                                            @Html.TextAreaFor(m => m.Products_Details_Obj.Overview_Description, new { @class = "form-control ", @style = "background: transparent;", @type = "text", @placeholder = "Overview Description", @required = "required", @id = "ckeditor2" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Overview Description.</div>
+                                        </div>
+
+                                        <div class="col-md-12 position-relative">
+                                            <label for="Products_Details_Obj_Demo_Description" class="form-label">Demo Description</label>
+                                            @Html.TextAreaFor(m => m.Products_Details_Obj.Demo_Description, new { @class = "form-control ", @style = "background: transparent;", @type = "text", @placeholder = "Demo Description", @required = "required", @id = "ckeditor1" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Demo Description.</div>
+                                        </div>
+
+                                    </div>
+
+                                    <!--Start-->
+
+                                    <div class="col-md-12 position-relative">
+                                        <label for="Products_Details_Obj_Feature_Description" class="form-label">Feature Description 1</label>
+                                        @Html.TextAreaFor(m => m.Products_Details_Obj.Feature_Description_1, new { @class = "form-control ", @style = "background: transparent;", @type = "text", @placeholder = "Feature Description 1", @required = "required", @id = "ckeditor3" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                        <div class="invalid-tooltip">Please enter Feature Description.</div>
+                                    </div>
+
+
+                                    <div class="col-md-12 position-relative">
+                                        <label for="Products_Details_Obj_Feature_Description" class="form-label">Feature Description 2</label>
+                                        @Html.TextAreaFor(m => m.Products_Details_Obj.Feature_Description_2, new { @class = "form-control ", @style = "background: transparent;", @type = "text", @placeholder = "Feature Description 2", @required = "required", @id = "ckeditor8" })
+                                        <div class="valid-tooltip">Looks good!</div>
+                                        <div class="invalid-tooltip">Please enter Feature Description 2.</div>
+                                    </div>
+                                    <!--end-->
+                                    <hr style="height:4px" />
+                                    <h1> Upload Images</h1>
+                                    <div class="row">
+                                        <div class="col-lg-6">
+                                            <div class="row">
+                                                <div class="col-md-12 position-relative">
+                                                    <label for="Banner_Images" class="form-label">Feature Images 2 *</label>
+                                                    <!--Start-->
+                                                    <div class="box">
+                                                        <div class="js--image-preview"></div>
+                                                        <div class="upload-options">
+                                                            <label>
+                                                                @Html.TextBoxFor(m => m.Feature_Images_2, new { @class = "form-control input image-upload", @type = "file", @placeholder = "Feature Images 2", @accept = "image/*" })
+                                                            </label>
+                                                            <div class="invalid-tooltip">Please enter Feature Images 2.</div>
+                                                        </div>
+                                                    </div>
+                                                    <!--End-->
+                                                </div>
+
+                                                <div class="col-md-12 position-relative mt-2 mb-2">
+                                                    @Html.TextBoxFor(m => m.Products_Details_Obj.Alt_Feature_Images_2, new { @class = "form-control", @type = "text", @placeholder = "Alt Feature Images 2" })
+                                                    <div class="valid-tooltip">Looks good!</div>
+                                                    <div class="invalid-tooltip">Please enter Alt Feature Images 2.</div>
+                                                </div>
+
+
+                                            </div>
+                                        </div>
+                                        <div class="col-lg-6">
+                                            <div class="col-md-12 position-relative">
+                                                <label for="Feature_Images_1" class="form-label">Feature Images 1</label>
+                                                <div class="box">
+                                                    <div class="js--image-preview"></div>
+                                                    <div class="upload-options">
+                                                        <label>
+                                                            @Html.TextBoxFor(m => m.Feature_Images_1, new { @class = "form-control input image-upload", @type = "file", @placeholder = "Feature Images 1", @accept = "image/*" })
+                                                        </label>
+                                                        <div class="invalid-tooltip">Please enter Feature Images 1.</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="col-md-12 position-relative mb-2 mt-2">
+                                                @Html.TextBoxFor(m => m.Products_Details_Obj.Alt_Feature_Images_1, new { @class = "form-control", @type = "text", @placeholder = "alt Feature Images 1" })
+                                                <div class="valid-tooltip">Looks good!</div>
+                                                <div class="invalid-tooltip">Please enter Alt Feature Images 1.</div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary nextBtn pull-right" type="button">Next</button>
+                                </div>
+                            </div>
+
+                            <div class="panel panel-primary setup-content" id="step-3">
+                                <div class="panel-heading">
+                                    <h3 class="panel-title">Steps - 3</h3>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+
+                                        <div class="col-md-3 position-relative mb-2">
+                                            <label for="Products_Details_Obj_Feature_Module_Heading" class="form-label">Feature Module Heading</label>
+                                            @Html.TextBoxFor(m => m.Products_Details_Obj.Feature_Module_Heading, new { @class = "form-control", @type = "text", @placeholder = "Feature Module Heading" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Feature Module Heading.</div>
+                                        </div>
+
+                                        <div class="col-md-6 position-relative mb-2">
+                                            <label for="Products_Details_Obj_Seo_Description" class="form-label">Seo Description</label>
+                                            @Html.TextBoxFor(m => m.Products_Details_Obj.Seo_Description, new { @class = "form-control ckeditor", @style = "background: transparent;", @type = "text", @placeholder = "Seo Description", @required = "required" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Seo Description.</div>
+                                        </div>
+
+                                        <div class="col-md-3 position-relative mb-2">
+                                            <label for="Products_Details_Obj_Seo_Keyword" class="form-label">Seo Keyword</label>
+                                            @Html.TextBoxFor(m => m.Products_Details_Obj.Seo_Keyword, new { @class = "form-control", @type = "text", @placeholder = "Seo Keyword" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Seo Keyword.</div>
+                                        </div>
+
+                                        <div class="col-md-3 position-relative mb-2">
+                                            <label for="Products_Details_Obj_Og_Title" class="form-label">Og Title</label>
+                                            @Html.TextBoxFor(m => m.Products_Details_Obj.Og_Title, new { @class = "form-control", @type = "text", @placeholder = "Og Title" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Og Title.</div>
+                                        </div>
+
+                                        <div class="col-md-3 position-relative mb-2">
+                                            <label for="Products_Details_Obj_Page_Title" class="form-label">Page Title</label>
+                                            @Html.TextBoxFor(m => m.Products_Details_Obj.Page_Title, new { @class = "form-control", @type = "text", @placeholder = "Page Title" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Page Title.</div>
+                                        </div>
+
+                                        <div class="col-md-6 position-relative mb-2">
+                                            <label for="Products_Details_Obj_Page_Link" class="form-label">Page Link</label>
+                                            @Html.TextBoxFor(m => m.Products_Details_Obj.Page_Link, new { @class = "form-control", @type = "text", @placeholder = "Page Link" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Page Link.</div>
+                                        </div>
+
+                                        <div class="col-md-6 position-relative mb-2">
+                                            <label for="Products_Details_Obj_Og_Description" class="form-label">Og Description</label>
+                                            @Html.TextBoxFor(m => m.Products_Details_Obj.Og_Description, new { @class = "form-control ckeditor", @style = "background: transparent;", @type = "text", @placeholder = "Og Description", @required = "required" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Og Description.</div>
+                                        </div>
+
+                                        <div class="col-md-3 position-relative mb-2">
+                                            <label for="Products_Details_Obj_Og_Description" class="form-label">Og Description</label>
+                                            @Html.TextBoxFor(m => m.Og_Images, new { @class = "form-control ckeditor", @style = "background: transparent;", @type = "file", @placeholder = "Og Images", @required = "required" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Og Description.</div>
+                                        </div>
+
+                                        <div class="col-md-3 position-relative mb-2">
+                                            <label for="Products_Details_Obj_Og_Description" class="form-label">Og Description</label>
+                                            @Html.TextBoxFor(m => m.Products_Details_Obj.Alt_Og_Images, new { @class = "form-control ckeditor", @style = "background: transparent;", @type = "text", @placeholder = " Alt Og Images", @required = "required" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Og Description.</div>
+                                        </div>
+
+                                        <div class="col-md-12 position-relative mb-2">
+                                            <label for="Products_Details_Obj_Feature_Module_Description" class="form-label">Feature Module Description</label>
+                                            @Html.TextAreaFor(m => m.Products_Details_Obj.Feature_Module_Description, new { @class = "form-control ckeditor", @style = "background: transparent;", @type = "text", @placeholder = "Feature Module Description", @required = "required", @id = "ckeditor4" })
+                                            <div class="valid-tooltip">Looks good!</div>
+                                            <div class="invalid-tooltip">Please enter Feature Module Description.</div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary nextBtn pull-right" type="button">Next</button>
+                                </div>
+                            </div>
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Products_Details_Id)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Og_Description)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Og_Images)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Seo_Description)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Seo_Keyword)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Page_Link)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Page_Title)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Feature_Images_1)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Feature_Images_2)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.About_Product_Images_1)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.About_Product_Images_2)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Alt_About_Product_Images_1)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Alt_About_Product_Images_2)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Banner_Images_1)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.FK_Products_Id)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Og_Title)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Alt_Og_Images)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Feature_Description_1)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Feature_Description_2)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Alt_Banner_Images)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Alt_Feature_Images_1)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Alt_Feature_Images_2)
+                            @Html.HiddenFor(m => m.Products_Details_Obj.Feature_Heading)
+                            <div class="panel panel-primary setup-content" id="step-4" style=" text-align: center;">
+                             
+                                <div class="panel-body">
+                                    <div class="panel-heading">
+                                        <h3 class="panel-title">Are You Confirm ?</h3>
+                                    </div>
+                                    <button class="btn btn-success " type="submit">Update Form!</button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+
+        var navListItems = $('div.setup-panel div a'),
+            allWells = $('.setup-content'),
+            allNextBtn = $('.nextBtn');
+
+        allWells.hide();
+
+        navListItems.click(function (e) {
+            e.preventDefault();
+            var $target = $($(this).attr('href')),
+                $item = $(this);
+
+            if (!$item.hasClass('disabled')) {
+                navListItems.removeClass('btn-success').addClass('btn-default');
+                $item.addClass('btn-success');
+                allWells.hide();
+                $target.show();
+                $target.find('input:eq(0)').focus();
+            }
+        });
+
+        allNextBtn.click(function () {
+            var curStep = $(this).closest(".setup-content"),
+                curStepBtn = curStep.attr("id"),
+                nextStepWizard = $('div.setup-panel div a[href="#' + curStepBtn + '"]').parent().next().children("a"),
+                curInputs = curStep.find("input[type='text'],input[type='url']"),
+                isValid = true;
+
+            $(".form-group").removeClass("has-error");
+            for (var i = 0; i < curInputs.length; i++) {
+                if (!curInputs[i].validity.valid) {
+                    isValid = false;
+                    $(curInputs[i]).closest(".form-group").addClass("has-error");
+                }
+            }
+
+            if (isValid) nextStepWizard.removeAttr('disabled').trigger('click');
+        });
+
+        $('div.setup-panel div a.btn-success').trigger('click');
+    });
+</script>
+<script>
+    ClassicEditor
+        .create(document.querySelector('#ckeditor1'))
+        .catch(error => {
+            console.error(error);
+        });
+
+    ClassicEditor
+        .create(document.querySelector('#ckeditor2'))
+        .catch(error => {
+            console.error(error);
+        });
+    ClassicEditor
+        .create(document.querySelector('#ckeditor3'))
+        .catch(error => {
+            console.error(error);
+        });
+    ClassicEditor
+        .create(document.querySelector('#ckeditor4'))
+        .catch(error => {
+            console.error(error);
+        });
+
+    ClassicEditor
+        .create(document.querySelector('#ckeditor8'))
+        .catch(error => {
+            console.error(error);
+        });
+</script>
+<script>
+    function initImageUpload(box) {
+        let uploadField = box.querySelector('.image-upload');
+
+        uploadField.addEventListener('change', getFile);
+
+        function getFile(e) {
+            let file = e.currentTarget.files[0];
+            checkType(file);
+        }
+
+        function previewImage(file) {
+            let thumb = box.querySelector('.js--image-preview'),
+                reader = new FileReader();
+
+            reader.onload = function () {
+                thumb.style.backgroundImage = 'url(' + reader.result + ')';
+            }
+            reader.readAsDataURL(file);
+            thumb.className += ' js--no-default';
+        }
+
+        function checkType(file) {
+            let imageType = /image.*/;
+            if (!file.type.match(imageType)) {
+                throw 'Datei ist kein Bild';
+            } else if (!file) {
+                throw 'Kein Bild gewählt';
+            } else {
+                previewImage(file);
+            }
+        }
+
+    }
+
+    // initialize box-scope
+    var boxes = document.querySelectorAll('.box');
+
+    for (let i = 0; i < boxes.length; i++) {
+        let box = boxes[i];
+        initDropEffect(box);
+        initImageUpload(box);
+    }
+
+
+
+    /// drop-effect
+    function initDropEffect(box) {
+        let area, drop, areaWidth, areaHeight, maxDistance, dropWidth, dropHeight, x, y;
+
+        // get clickable area for drop effect
+        area = box.querySelector('.js--image-preview');
+        area.addEventListener('click', fireRipple);
+
+        function fireRipple(e) {
+            area = e.currentTarget
+            // create drop
+            if (!drop) {
+                drop = document.createElement('span');
+                drop.className = 'drop';
+                this.appendChild(drop);
+            }
+            // reset animate class
+            drop.className = 'drop';
+
+            // calculate dimensions of area (longest side)
+            areaWidth = getComputedStyle(this, null).getPropertyValue("width");
+            areaHeight = getComputedStyle(this, null).getPropertyValue("height");
+            maxDistance = Math.max(parseInt(areaWidth, 10), parseInt(areaHeight, 10));
+
+            // set drop dimensions to fill area
+            drop.style.width = maxDistance + 'px';
+            drop.style.height = maxDistance + 'px';
+
+            // calculate dimensions of drop
+            dropWidth = getComputedStyle(this, null).getPropertyValue("width");
+            dropHeight = getComputedStyle(this, null).getPropertyValue("height");
+
+            // calculate relative coordinates of click
+            // logic: click coordinates relative to page - parent's position relative to page - half of self height/width to make it controllable from the center
+            x = e.pageX - this.offsetLeft - (parseInt(dropWidth, 10) / 2);
+            y = e.pageY - this.offsetTop - (parseInt(dropHeight, 10) / 2) - 30;
+
+            // position drop and animate
+            drop.style.top = y + 'px';
+            drop.style.left = x + 'px';
+            drop.className += ' animate';
+            e.stopPropagation();
+
+        }
+    }
+
+</script>
+
+<script>
+    window.onload = function (e) {
+        $("#title").html('ProductsDetails')
+    }
+
+    //Alert
+    $(document).ready(function () {
+        debugger;
+        var Message = '@Message';
+        if (Message != '') {
+            if ('@Type' == 'SUCCESS') {
+                iziToast.success({
+                    title: '@Title',
+                    message: '@Message',
+                });
+            }
+            else if ('@Type' == 'warning') {
+                iziToast.warning({
+                    title: '@Title',
+                    message: '@Message',
+                });
+            }
+            else if ('@Type' == 'ERROR') {
+                iziToast.error({
+                    title: '@Title',
+                    message: '@Message',
+                });
+            }
+        }
+    });
+
+
+    //Confirmation For Delete
+
+
+</script>

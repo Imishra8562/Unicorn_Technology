@@ -1,0 +1,48 @@
+﻿CREATE TABLE [dbo].[tbl_Products_Details]
+(
+[Products_Details_Id] INT IDENTITY (1,1) NOT NULL,
+[Products_Details_Code] NVARCHAR(100) NOT NULL UNIQUE,
+[FK_Products_Id] INT NULL,
+[Product_Heading] NVARCHAR(MAX) NULL,
+[Product_Description] NVARCHAR(MAX) NULL,
+[Banner_Images_1] NVARCHAR(MAX) NULL,
+[Alt_Banner_Images] NVARCHAR(MAX) NULL,
+[About_Product_1] NVARCHAR(MAX) NULL, 
+[About_Product_2] NVARCHAR(MAX) NULL,
+[About_Product_Images_1] NVARCHAR(MAX) NULL,
+[Alt_About_Product_Images_1] NVARCHAR(MAX) NULL,
+[About_Product_Images_2] NVARCHAR(MAX) NULL,
+[Alt_About_Product_Images_2] NVARCHAR(MAX) NULL,
+[Overview_Heading] NVARCHAR(MAX) NULL,
+[Overview_Description] NVARCHAR(MAX) NULL,
+[Demo_Description] NVARCHAR(MAX) NULL,
+[Feature_Heading] NVARCHAR(MAX) NULL,
+[Feature_Description_1] NVARCHAR(MAX) NULL,
+[Feature_Description_2] NVARCHAR(MAX) NULL,
+[Feature_Images_1] NVARCHAR(MAX) NULL,
+[Alt_Feature_Images_1] NVARCHAR(MAX) NULL,
+[Feature_Images_2] NVARCHAR(MAX) NULL,
+[Alt_Feature_Images_2] NVARCHAR(MAX) NULL,
+[Feature_Module_Heading] NVARCHAR(MAX) NULL,
+[Feature_Module_Description] NVARCHAR(MAX) NULL,
+[Seo_Keyword] NVARCHAR(MAX) NULL,
+[Seo_Description] NVARCHAR(MAX) NULL,
+[Og_Images] NVARCHAR(MAX) NULL,
+[Alt_Og_Images] NVARCHAR(MAX) NULL,
+[Og_Title] NVARCHAR(MAX) NULL,
+[Page_Link] NVARCHAR(MAX) NULL,
+[Page_Title] NVARCHAR(MAX) NULL,
+[Og_Description] NVARCHAR(MAX) NULL,
+[Slug] NVARCHAR(MAX) NULL,
+
+[Created_On] DATETIME NOT NULL DEFAULT(GETDATE()),
+[Created_By] INT NOT NULL,
+[Created_IP] NVARCHAR(MAX) NULL,
+[Modified_On] DATETIME NULL DEFAULT(NULL),
+[Modified_By] INT NULL DEFAULT(NULL),
+[Modified_IP] NVARCHAR(MAX) NULL,
+[Is_Active] BIT NOT NULL DEFAULT(1)
+
+ CONSTRAINT[PK_tbl_Products_Details] PRIMARY KEY CLUSTERED ([Products_Details_Id] ASC) 
+ WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON) ON [PRIMARY]) ON [PRIMARY]
+ 

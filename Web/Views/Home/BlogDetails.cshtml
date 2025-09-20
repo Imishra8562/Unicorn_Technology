@@ -1,0 +1,320 @@
+﻿@model Web.Models.HomeModel
+@{
+    ViewBag.Title = "BlogDetails";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    DateTime ModefiedDate = Model.Blog_Obj.Modified_On.HasValue ? Model.Blog_Obj.Modified_On.Value : Model.Blog_Obj.Created_On.Value;
+}
+<head>
+    <title>Blog - Unicorn Technology</title>
+    <meta name="keyword" content="@Model.Blog_Obj.Meta_Keyword" />
+    <meta name="description" content="@Model.Blog_Obj.Meta_Description" />
+    <meta name=news_keywords content="@Model.Blog_Obj.Meta_Keyword">
+    <meta name=standout content="@Model.Blog_Obj.Meta_Description">
+    <meta property="og:url" content="https://unicorntechnology.co.in/Home/BlogDetails" />
+    <meta property=og:site_name content="UNICORN TECHNOLOGY">
+    <meta property=og:see_also content=https://unicorntechnology.co.in />
+    <meta property=og:see_also content=https://unicorntechnology.co.in/Home/Contact />
+    <meta property="og:image" content="https://unicorntechnology.co.in/@Model.Blog_Obj.Meta_Og_Image.Replace("~/", "")" />
+    <meta property=og:image:url content="https://unicorntechnology.co.in/@Model.Blog_Obj.Meta_Og_Image.Replace("~/",  "" )" />
+    <meta property="og:image:secure_url" content="https://unicorntechnology.co.in/@Model.Blog_Obj.Meta_Og_Image.Replace(" ~ /", "" )" />
+    <meta property="og:title" content="Blog - Unicorn Technology" />
+    <meta property="og:description" content="@Model.Blog_Obj.Meta_Description" />
+    <meta property="og:image:alt" content="@Model.Blog_Obj.Meta_alt_tag" />
+    <meta property=og:image:type content=image/jpeg>
+    <meta property=og:image:width content=1200>
+    <meta property=og:image:height content=630>
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://unicorntechnology.co.in/Home/BlogDetails" />
+    <meta property="twitter:title" content="Blog - Unicorn Technology">
+    <meta property="twitter:description" content="@Model.Blog_Obj.Meta_Description">
+    <meta property="twitter:image" content="https://unicorntechnology.co.in/@Model.Blog_Obj.Meta_Og_Image.Replace("~/", "" )">
+    <meta name=twitter:image:width content=1200>
+    <meta name=twitter:image:height content=630>
+    <link rel="canonical" href="https://unicorntechnology.co.in/Home/BlogDetails">
+</head>
+<div class="inner-banner">
+    <a href="#blogdetail" class="down-arrow">
+        <img src="~/Content/assets/images/icons/down-arrow.svg" alt="image">
+    </a>
+    <div class="bread-shape-left">
+        <img src="~/Content/assets/images/bg/bread-shape-1.svg" alt="image">
+    </div>
+    <div class="bread-shape-right">
+        <img src="~/Content/assets/images/bg/bread-shape-2.svg" alt="image">
+    </div>
+    <div class="container">
+        <div class="row d-flex justify-content-center align-items-center text-center">
+            <div class="col-md-12">
+                <h1 class="inner-banner-title wow fadeInLeft" data-wow-duration="1.5s" data-wow-delay=".2s">@Model.Blog_Obj.Blog_details</h1>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb gap-3">
+                        <li class="breadcrumb-item"><a href="@Url.Action("Home","Home")">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Blog Details</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="blog-section pt-120 pb-120" id="blogdetail">
+    <div class="container">
+        <div class="row gy-5">
+            <div class="col-lg-8">
+                @if (Model.Blog_Obj != null)
+                {
+                    <div class="blog-two-single sibling-two blog-details">
+                        <div class="blog-content pb-3">
+                            <h2>@Model.Blog_Obj.Blog_Heading</h2>
+                        </div>
+                        <div class="blog-image">
+                            @if (!string.IsNullOrEmpty(Model.Blog_Obj.Blog_Image))
+                            {
+                                <img src='@Url.Content(Model.Blog_Obj.Blog_Image)' alt="image" />
+                            }
+                            else
+                            {
+                            }
+                            <div class="blog-date pt-3">
+                                <span>@Model.Blog_Obj.Created_On.Value.ToString("dd-MMM-yyyy")</span>
+                            </div>
+                        </div>
+                        <div class="blog-content">
+                            <p>@Html.Raw(Model.Blog_Obj.Blog_Description)</p>
+                        </div>
+                    </div>
+                    <div class="faq-section pb-5">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="section-title-four  mb-50">
+                                        <h2>FAQ's </h2>
+                                    </div>
+                                </div>
+                            </div>
+                            @if (Model.List_Blog_FAQ_Business_Obj != null && Model.List_Blog_FAQ_Business_Obj.Count > 0)
+                            {
+                                var relatedFaqs = Model.List_Blog_FAQ_Business_Obj
+                                    .Where(x => x.Blog_Link == Model.Blog_Obj.Blog_Link)
+                                    .ToList();
+
+                                if (relatedFaqs.Count > 0)
+                                {
+                                    int i = 1;
+                                    foreach (var faq in relatedFaqs)
+                                    {
+                                        var headingId = $"heading{i}";
+                                        var collapseId = $"collapse{i}";
+                                        <div class="row justify-content-center">
+                                            <div class="faq-wrap faq-style-two" data-wow-duration="1.5s" data-wow-delay=".2s">
+                                                <div class="faq-item">
+                                                    <h5 id="@headingId" class="accordion-button collapsed"
+                                                        data-bs-toggle="collapse"
+                                                        data-bs-target="#@collapseId"
+                                                        aria-controls="@collapseId">
+                                                        @($"{i:00}. {faq.FAQ_Question}")
+                                                    </h5>
+                                                    <div id="@collapseId" class="accordion-collapse collapse" aria-labelledby="@headingId">
+                                                        <div class="faq-body">
+                                                            @faq.FAQ_Answer
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        i++;
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="alert alert-warning">No FAQs found for this blog.</div>
+                                }
+                            }
+
+                        </div>
+                    </div>
+                    <div class="col-lg-12 pt-5">
+                        <div class="benefit-block text-center">
+                            <h2>Book Your free Demo</h2>
+                            <a class="eg-btn btn--md btn--primary-four" style="color:white" href="@Url.Action("Contact","Home")">Request a Demo</a>
+                        </div>
+                    </div>
+                }
+                <div class="blog-comment pt-100">
+                    <h3 class="mb-4">Comments:</h3>
+                    <ul class="comment-list">
+                        @foreach (var items in Model.List_CustomerComment_Obj)
+                        {
+                            <li>
+                                <div class="comment-single">
+                                    <div class="content">
+                                        <div class="comment-header">
+                                            <h5>@items.Customer_Name</h5>
+                                            <div>
+                                                <span>@items.Created_On.Value.ToString("dd-MMM-yyyy")</span>
+                                            </div>
+                                        </div>
+                                        <div class="comment-text">
+                                            <p>@items.Message</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        }
+                    </ul>
+                </div>
+                <div class="blog-form pt-120">
+                    <h3>Leave Your Comment:</h3>
+                    @using (Html.BeginForm("SaveCustomerComment", "Customer", FormMethod.Post, new { @Class = "comment-form" }))
+                    {
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="form-inner">
+                                    <label>Your Name* :</label>
+                                    @Html.TextBoxFor(m => m.CustomerComment_Obj.Customer_Name, new { @type = "text", @placeholder = "Full Name", @required = "required" })
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="form-inner">
+                                    <label>Your Email* :</label>
+                                    @Html.TextBoxFor(m => m.CustomerComment_Obj.Customer_Email, new { @type = "email", @placeholder = "Email Id", @required = "required" })
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="checkbox-container">
+                                    <input class="styled-checkbox style-two" id="styled-checkbox-1" type="checkbox" value="value1">
+                                    <label for="styled-checkbox-1">Please save my name, email address for the next time I comment. </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-inner">
+                                    <label>Your Message :</label>
+                                    @Html.TextAreaFor(m => m.CustomerComment_Obj.Message, new { @type = "text", @placeholder = "Comment On Blog" })
+                                </div>
+                            </div>
+                            @Html.HiddenFor(x => x.CustomerComment_Obj.FK_Blog_Id, new { @Value = Model.Blog_Obj.Blog_Id })
+                        </div>
+                        <button type="submit" class="eg-btn btn--primary-five btn--lg">Post Comment</button>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="input-with-search">
+                    <input type="text" placeholder="Search...">
+                    <div class="icon"><i class="bi bi-search"></i></div>
+                </div>
+                <div class="blog-widget">
+                    <h4 class="blog-widget-title">Blog Category:</h4>
+                    <ul class="category-list">
+                        @foreach (var items in Model.List_BlogCategory_Obj)
+                        {
+                            <li><a href="@Url.Action("Blogs","Home", new {Blog_Category_Id = items.Blog_Category_Id })"><span>@items.Category_Name</span><span><i class="bi bi-chevron-right"></i></span></a></li>
+                            <hr/>
+                        }
+                    </ul>
+                </div>
+                <div class="blog-widget">
+                    <h4 class="blog-widget-title">Recent Article:</h4>
+                    <ul class="recent-post-list">
+                        @foreach (var items in Model.List_Blog_Obj)
+                        {
+                            <li class="recent-post-single">
+                                <div class="post-content">
+                                    <a href="javascript:void(0)" class="date">@items.Created_On.Value.ToString("dd MMMM yyyy")</a>
+                                    <h5><a href="@Url.Action("BlogDetails","Home", new { Blog = items.Blog_Link})" data-cursor="Blog Details">@items.Blog_Heading</a></h5>
+                                </div>
+                            </li>
+                            <hr/>
+                        }
+                    </ul>
+                </div>
+                <div class="booking-form mt-20">
+                    <h4 class="blog-widget-title">Fill Free To Contact :</h4>
+                    @using (Html.BeginForm("SaveCustomerEnquiry", "Customer", FormMethod.Post, new { @Class = "form-style-one sibling-two" }))
+                    {
+                        <div class="form-inner">
+                            <div class="input-icon">
+                                <i class='bx bx-user-circle'></i>
+                            </div>
+                            @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Name, new { @type = "text", @placeholder = "Full Name", @required = "required" })
+                        </div>
+                        <div class="form-inner">
+                            <div class="input-icon">
+                                <i class='bx bx-phone-call'></i>
+                            </div>
+                            @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Mobile_No, new { @type = "text", @placeholder = "Mobile No", @maxlength = "10", @onkeypress = "return isNumber(event,this)", @required = "required" })
+                        </div>
+                        <div class="form-inner">
+                            <div class="input-icon">
+                                <i class='bx bx-envelope'></i>
+                            </div>
+                            @Html.TextBoxFor(m => m.CustomerEnquiry_Obj.Customer_Email, new { @type = "email", @placeholder = "Email Id", @required = "required" })
+                        </div>
+                        <div class="form-inner">
+                            <div class="input-icon">
+                                <i class='bx bx-message'></i>
+                            </div>
+                            @Html.TextAreaFor(m => m.CustomerEnquiry_Obj.Message, new { @type = "text", @placeholder = "What software do you find appealing?" })
+                        </div>
+                        <button type="submit" class="eg-btn btn--primary-five btn--lg w-100 rounded-0">Send Message</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="application/ld+json">
+{
+  "@@context": "https://schema.org",
+  "@@type": "NewsArticle",
+  "mainEntityOfPage": {
+    "@@type": "WebPage",
+    "@@id": "https://unicorntechnology.co.in/@Url.Action("Blogdetail","Home", new { Blog = Model.Blog_Obj.Blog_Link.Replace(" ", "-")})"
+  },
+  "headline": "@Model.Blog_Obj.Blog_Heading",
+  "description": "@Model.Blog_Obj.Meta_Description",
+  "image": "https://unicorntechnology.co.in/@Model.Blog_Obj.Meta_Og_Image.Replace("~/", "")",
+  "author": {
+    "@@type": "Organization",
+    "name": "Unicorn Technology",
+    "url": "https://unicorntechnology.co.in/#Author"
+  },
+  "publisher": {
+    "@@type": "Organization",
+    "name": "Unicorn Technology",
+    "logo": {
+      "@@type": "ImageObject",
+      "url": "https://secure.gravatar.com/avatar/f3b3cb6dc275d2a1b07fecff648e0eff?s=96&r=g"
+    }
+  },
+  "datePublished": "@Model.Blog_Obj.Created_On.Value.ToString("yyyy-MM-dd")",
+      "dateModified": "@ModefiedDate.ToString("yyyy-MM-dd")"
+}
+</script>
+<script type="application/ld+json">
+    {
+      "@@context": "https://schema.org",
+      "@@type": "BlogPosting",
+      "mainEntityOfPage": {
+        "@@type": "WebPage",
+        "@@id": "https://unicorntechnology.co.in/@Url.Action("Blogdetail","Home", new { Blog = Model.Blog_Obj.Blog_Link.Replace(" ", "-")})"
+      },
+      "headline": "@Model.Blog_Obj.Blog_Heading",
+      "description": "@Model.Blog_Obj.Meta_Description",
+      "image": "https://unicorntechnology.co.in/@Model.Blog_Obj.Meta_Og_Image.Replace("~/", "")",
+      "author": {
+        "@@type": "Organization",
+        "name": "Unicorn Technology",
+        "url": "https://unicorntechnology.co.in/#Author"
+      },
+      "publisher": {
+        "@@type": "Organization",
+        "name": "Unicorn Technology.",
+        "logo": {
+          "@@type": "ImageObject",
+          "url": "https://secure.gravatar.com/avatar/f3b3cb6dc275d2a1b07fecff648e0eff?s=96&r=g"
+        }
+      },
+      "datePublished": "@Model.Blog_Obj.Created_On.Value.ToString("yyyy-MM-dd")",
+      "dateModified": "@ModefiedDate.ToString("yyyy-MM-dd")"
+    }
+</script>
